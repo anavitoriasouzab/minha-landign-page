@@ -210,16 +210,201 @@ section[id]{scroll-margin-top:92px}
 .site-header .nav-indicator{position:absolute;top:4px;bottom:4px;left:0;width:0;box-sizing:border-box;border-radius:999px;background:color-mix(in srgb,var(--brand) 55%,transparent);border:1px solid color-mix(in srgb,var(--lavender) 20%,transparent);opacity:0;pointer-events:none;transition:transform 420ms cubic-bezier(.16,1,.3,1),width 420ms cubic-bezier(.16,1,.3,1),opacity 200ms ease}
 .site-header .nav-cta{justify-self:end;display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;background:var(--brand);border:1px solid color-mix(in srgb,var(--lavender) 30%,transparent);color:var(--mist);font-size:13px;font-weight:500;white-space:nowrap;box-shadow:0 10px 24px color-mix(in srgb,var(--ink-0) 35%,transparent);transition:background 220ms ease,border-color 220ms ease,transform 220ms ease}
 .site-header .nav-cta:hover,.site-header .nav-cta:focus-visible{color:var(--mist);background:var(--brand-dark);border-color:var(--lavender);transform:translateY(-1px)}
-#inicio{background:var(--ink-0)!important}
-#inicio>div[aria-hidden="true"]{background:radial-gradient(ellipse 48% 58% at 74% 30%,color-mix(in srgb,var(--brand) 26%,transparent),transparent 68%),radial-gradient(ellipse 42% 48% at 8% 84%,color-mix(in srgb,var(--color-ink) 55%,transparent),transparent 70%)!important}
-#inicio [data-hero-copy]>div:first-child{border-color:var(--line-strong)!important;background:color-mix(in srgb,var(--lavender) 5%,transparent)!important;color:var(--lavender-soft)!important}
-#inicio [data-hero-copy]>div:first-child span{background:var(--highlight)!important}
-#inicio [data-hero-art]>div:first-child{background:radial-gradient(circle,color-mix(in srgb,var(--brand) 24%,transparent),color-mix(in srgb,var(--color-ink) 20%,transparent) 48%,transparent 72%)!important}
-#inicio [data-hero-art]>div:nth-child(2){border-color:color-mix(in srgb,var(--lavender) 18%,transparent)!important}
-#inicio [data-hero-art] img{filter:saturate(1.02) contrast(1.05)!important}
-#inicio [data-hero-art]>div:last-child{box-shadow:0 34px 80px color-mix(in srgb,var(--ink-0) 60%,transparent)!important}
-#inicio [data-float]{border-color:var(--line-strong)!important;background:color-mix(in srgb,var(--ink-0) 82%,transparent)!important;box-shadow:0 18px 40px color-mix(in srgb,var(--ink-0) 50%,transparent)!important}
-#inicio [data-float]>span:first-child{background:color-mix(in srgb,var(--highlight) 14%,transparent)!important;color:var(--highlight)!important}
+/* Hero editorial: nome gigante em duas linhas, retrato recortado na frente, cartão dos principais projetos
+   e um recado que se escreve sozinho. Com mouse, as camadas se afastam e uma luz troca o nome por contorno
+   e a foto por um duotone violeta. Cores só pelos tokens. */
+#inicio{box-sizing:border-box;padding:16px;background:var(--ink-0)}
+#inicio .hero-moldura{position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;min-height:calc(100svh - 32px);display:flex;flex-direction:column;border-radius:var(--radius-lg);border:1px solid var(--line);background:var(--ink-1);container-type:inline-size}
+#inicio .hero-fundo{position:absolute;inset:0;z-index:0;width:100%;height:100%;pointer-events:none;animation:aparecer 1s cubic-bezier(.16,1,.3,1) both}
+#inicio canvas.hero-fundo{opacity:.42;animation-name:aparecer-tela}
+#inicio .hero-brilho{background:radial-gradient(ellipse 50% 46% at 36% 52%,color-mix(in srgb,var(--brand) 40%,transparent),transparent 70%),radial-gradient(ellipse 45% 45% at 4% 98%,color-mix(in srgb,var(--lavender) 18%,transparent),transparent 70%),radial-gradient(ellipse 40% 40% at 98% 100%,color-mix(in srgb,var(--brand) 30%,transparent),transparent 70%)}
+#inicio .hero-conteudo{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;box-sizing:border-box;width:100%;max-width:1320px;margin:0 auto;padding:100px 24px 0}
+
+/* Celular e tablet: o nome e o retrato formam uma figura; depois vêm a apresentação, os projetos e o recado. */
+.hp{--px:0;--py:0;position:relative;flex:1;display:flex;flex-direction:column}
+.hp-lona{flex:1;display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:'figura' 'intro' 'projetos';row-gap:36px;padding-bottom:28px}
+.hp-figura{grid-area:figura;position:relative;container-type:inline-size}
+.hp-camada{display:contents}
+.hp-tinta{display:none}
+.hp-nome{position:relative;display:flex;flex-direction:column;align-items:center;margin:0;font-family:var(--font-display);font-weight:400;line-height:1;white-space:nowrap}
+.hp-n1{color:var(--lavender);font-size:40cqw}
+.hp-n2{position:relative;color:var(--mist);font-size:32.5cqw;margin-top:-.04em}
+/* Cada letra nasce dentro de uma máscara do tamanho das maiúsculas (o acento do Ó incluído). */
+.hp-m{display:inline-block;clip-path:inset(.08em -.3em .14em -.3em)}
+.hp-n2 .hp-m{clip-path:inset(-.26em -.3em .14em -.3em)}
+.hp-m>span{display:inline-block;animation:hp-sobe 1.05s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(.15s + var(--i) * 55ms)}
+.hp-n2 .hp-m>span{animation-name:hp-desce;animation-delay:calc(.3s + var(--i) * 55ms)}
+/* Folha violeta onde o retrato se apoia no celular. */
+/* Espaço da foto no celular, com um brilho violeta suave atrás dela no lugar do bloco. */
+.hp-figura::after{content:"";display:block;height:104cqw;margin-top:2cqw;background:radial-gradient(ellipse 58% 52% at 50% 58%,color-mix(in srgb,var(--brand) 46%,transparent),transparent 72%)}
+.hp-retrato{position:absolute;z-index:1;bottom:0;left:0;right:0;margin:0 auto;height:calc(100% - 64cqw);width:auto;max-width:none;-webkit-mask-image:linear-gradient(to bottom,black 68%,transparent 97%);mask-image:linear-gradient(to bottom,black 68%,transparent 97%);transform-origin:50% 100%;animation:hp-retrato 1.3s cubic-bezier(.16,1,.3,1) .4s both;-webkit-user-drag:none;user-select:none}
+
+.hp-intro{grid-area:intro;position:relative;z-index:3}
+.hp-status{display:inline-flex;align-items:center;gap:10px;margin:0 0 18px;font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--tx-soft);animation:aparecer .8s ease .7s both}
+.hp-ponto{position:relative;flex:none;width:7px;height:7px;border-radius:50%;background:var(--highlight)}
+.hp-ponto::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--highlight);animation:hp-respira 2.4s cubic-bezier(.16,1,.3,1) infinite}
+.hp-titulo{margin:0 0 22px;font-family:var(--font-display);font-weight:400;font-size:clamp(2.1rem,9vw,2.75rem);line-height:1.04;letter-spacing:-.01em;color:var(--mist)}
+.hp-titulo>span{display:block;animation:hp-escreve 1s cubic-bezier(.16,1,.3,1) both}
+.hp-titulo>span:nth-child(1){animation-delay:.8s}
+.hp-titulo>span:nth-child(2){animation-delay:.89s}
+.hp-titulo>span:nth-child(3){animation-delay:.98s}
+.hp-titulo em{font-style:normal;color:var(--lavender)}
+.hp-traco{width:52px;height:2px;margin:0 0 22px;border:0;background:var(--lavender);transform-origin:left;animation:hp-traca .9s cubic-bezier(.16,1,.3,1) 1.2s both}
+.hp-desc{margin:0 0 28px;max-width:36ch;font-size:15px;line-height:1.6;color:var(--tx-body);animation:rise .9s cubic-bezier(.16,1,.3,1) 1.3s both}
+.hp-acoes{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;animation:rise .9s cubic-bezier(.16,1,.3,1) 1.4s both}
+
+/* Botão: pílula com contorno e um disco amarelo. No hover o violeta se espalha a partir do disco
+   e a seta sai enquanto outra entra. */
+.hp-cta{--d:36px;position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:14px;height:48px;padding:0 6px 0 22px;overflow:hidden;box-sizing:border-box;border:1px solid color-mix(in srgb,var(--lavender) 45%,transparent);border-radius:999px;color:var(--mist);font-size:14px;font-weight:500;letter-spacing:.01em;white-space:nowrap;transition:border-color .4s cubic-bezier(.16,1,.3,1)}
+.hp-cta::before{content:"";position:absolute;z-index:-1;top:50%;right:calc(6px + var(--d) / 2);width:var(--d);height:var(--d);margin:calc(var(--d) / -2) calc(var(--d) / -2) 0 0;border-radius:50%;background:var(--brand);transform:scale(0);transition:transform .65s cubic-bezier(.16,1,.3,1)}
+.hp-disco{--d:36px;position:relative;flex:none;display:grid;place-items:center;width:var(--d);height:var(--d);overflow:hidden;border-radius:50%;background:var(--highlight);color:var(--ink-0);transition:transform .4s cubic-bezier(.16,1,.3,1)}
+.hp-seta{position:absolute;width:44%;height:44%;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.hp-seta+.hp-seta{transform:translate(-160%,160%)}
+.hp-cta:hover,.hp-cta:focus-visible{color:var(--mist);border-color:var(--lavender)}
+.hp-cta:focus-visible{outline:2px solid var(--highlight);outline-offset:3px}
+.hp-cta:hover::before,.hp-cta:focus-visible::before{transform:scale(14)}
+.hp-cta:hover .hp-disco{transform:scale(1.06)}
+.hp-cta:hover .hp-seta,.hp-projetos:hover .hp-seta{transform:translate(160%,-160%)}
+.hp-cta:hover .hp-seta+.hp-seta,.hp-projetos:hover .hp-seta+.hp-seta{transform:none}
+.hp-link{position:relative;display:inline-flex;align-items:center;min-height:44px;font-size:14px;color:var(--mist)}
+.hp-link::after{content:"";position:absolute;left:0;right:0;bottom:11px;height:1px;background:currentColor;opacity:.35;transform-origin:right;transition:transform .45s cubic-bezier(.16,1,.3,1),opacity .3s}
+.hp-link:hover{color:var(--lavender)}
+.hp-link:hover::after{opacity:1;animation:hp-sublinha .6s cubic-bezier(.16,1,.3,1)}
+
+/* Cartão dos principais projetos: as capas passam uma por vez, inclinadas como uma prancha. */
+.hp-projetos{grid-area:projetos;position:relative;z-index:1;display:block;color:var(--mist);animation:hp-abre 1.05s cubic-bezier(.16,1,.3,1) .6s both}
+.hp-projetos:hover{color:var(--mist)}
+.hp-proj-moldura{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;border-radius:12px;border:1px solid var(--line-strong);background:radial-gradient(ellipse 80% 75% at 50% 45%,color-mix(in srgb,var(--brand) 34%,var(--ink-2)),var(--ink-2));perspective:900px;transition:border-color .3s}
+.hp-projetos:hover .hp-proj-moldura{border-color:color-mix(in srgb,var(--lavender) 60%,transparent)}
+.hp-proj-selo{position:absolute;z-index:2;top:12px;left:12px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--ink-0) 72%,transparent);font-family:var(--font-mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--lavender)}
+.hp-proj-palco{position:absolute;inset:17% 13% 13%;transform-style:preserve-3d;transform:rotateY(calc(-14deg + var(--ry,0deg))) rotateX(calc(6deg + var(--rx,0deg)));transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.hp-proj-palco img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:6px;box-shadow:0 26px 40px -18px color-mix(in srgb,var(--ink-0) 85%,transparent),0 0 0 1px color-mix(in srgb,var(--lavender) 16%,transparent);transform:translateX(118%);opacity:0;transition:transform .9s cubic-bezier(.65,0,.35,1),opacity .9s ease}
+.hp-proj-palco img[data-estado="ativo"]{transform:none;opacity:1}
+.hp-proj-palco img[data-estado="saindo"]{transform:translateX(-118%);opacity:0}
+.hp-proj-legenda{display:flex;align-items:center;gap:12px;margin-top:12px}
+.hp-proj-nome{margin-right:auto;font-size:15px;font-weight:500;white-space:nowrap}
+.hp-proj-tipo{font-size:13px;color:var(--tx-muted);white-space:nowrap}
+.hp-proj-nome,.hp-proj-tipo{transition:opacity .35s ease,transform .35s ease}
+.hp-projetos[data-trocando] .hp-proj-nome,.hp-projetos[data-trocando] .hp-proj-tipo{opacity:0;transform:translateY(6px)}
+.hp-projetos .hp-disco{--d:28px}
+
+/* Recado do seu site: uma folha de papel que se escreve, recebe o carimbo e vira um site publicado. */
+.hp-carta{display:none;position:relative;z-index:1;animation:hp-desliza 1.15s cubic-bezier(.16,1,.3,1) .7s both}
+.hp-carta-dentro{position:relative;display:grid;min-height:240px;height:100%;box-sizing:border-box}
+.hp-carta-folha,.hp-carta-ar{grid-area:1/1;min-width:0;transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
+.hp-carta-folha{position:relative;display:flex;flex-direction:column;box-sizing:border-box;padding:22px 22px 18px;border-radius:5px;background:var(--mist);color:var(--color-ink);box-shadow:0 22px 44px -20px color-mix(in srgb,var(--ink-0) 90%,transparent);transform:rotate(-1.2deg)}
+.hp-carta-rotulo{margin:0;padding-right:76px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--text-secondary)}
+.hp-selo{position:absolute;top:14px;right:14px;display:grid;place-items:center;box-sizing:border-box;width:66px;height:66px;padding:0 6px;border:2px solid var(--brand);border-radius:50%;color:var(--brand);font-size:9px;font-weight:700;line-height:1.3;letter-spacing:.14em;text-align:center;text-transform:uppercase;opacity:.3;transform:rotate(12deg);transition:transform .45s cubic-bezier(.16,1,.3,1),background-color .3s,color .3s,opacity .4s}
+.hp-carta[data-etapa="pronto"] .hp-selo{opacity:1}
+.hp-carta[data-etapa="carimbando"] .hp-selo{opacity:1;background:var(--brand);color:var(--mist);transform:rotate(0) scale(.86)}
+.hp-carta-ola{margin:20px 0 4px;font-family:var(--font-mono);font-size:16px}
+.hp-carta-texto{flex:1;margin:0;padding-right:8px;font-family:var(--font-mono);font-size:16px;line-height:1.6;white-space:pre-wrap}
+.hp-cursor{display:inline-block;width:.55em;height:1.1em;margin-left:2px;background:var(--brand);vertical-align:-.2em;animation:hp-pisca 1s steps(2,jump-none) infinite}
+.hp-carta:not([data-etapa="digitando"]) .hp-cursor{visibility:hidden}
+.hp-carta-meta{margin:14px 0 0;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--text-secondary)}
+.hp-carta-ar{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;opacity:0;pointer-events:none}
+.hp-carta-ar .hp-carta-rotulo{padding:0;color:var(--tx-soft)}
+.hp-janela{position:relative;display:block;width:min(100%,300px);aspect-ratio:1.6;box-sizing:border-box;border-radius:10px;border:1px solid var(--line-strong);background:var(--ink-2);box-shadow:0 22px 40px -22px color-mix(in srgb,var(--ink-0) 90%,transparent);opacity:0;transform:translateY(-26px);transition:opacity .6s ease .15s,transform .9s cubic-bezier(.16,1,.3,1) .15s}
+.hp-janela-barra{display:flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-bottom:1px solid var(--line)}
+.hp-janela-barra i{width:6px;height:6px;border-radius:50%;background:color-mix(in srgb,var(--lavender) 35%,transparent)}
+.hp-janela-barra b{margin-left:8px;font-family:var(--font-mono);font-size:10px;font-weight:400;color:var(--tx-muted)}
+.hp-janela-linhas{display:grid;gap:8px;padding:16px 14px}
+.hp-janela-linhas i{display:block;height:7px;border-radius:4px;background:color-mix(in srgb,var(--lavender) 22%,transparent)}
+.hp-janela-linhas i:first-child{width:62%;height:12px;background:color-mix(in srgb,var(--lavender) 45%,transparent)}
+.hp-janela-linhas i:nth-child(3){width:78%}
+.hp-janela-linhas i:last-child{width:34%;height:16px;margin-top:4px;border-radius:999px;background:var(--brand)}
+.hp-carimbo{position:absolute;right:14%;bottom:14%;display:grid;place-items:center;align-content:center;width:78px;height:78px;border:2px solid var(--highlight);border-radius:50%;color:var(--highlight);font-size:12px;font-weight:700;line-height:1.3;letter-spacing:.16em;text-transform:uppercase;opacity:0;transform:scale(1.7) rotate(-34deg);transition:opacity .4s ease .95s,transform .5s cubic-bezier(.16,1,.3,1) .95s}
+.hp-carimbo::before{content:"";position:absolute;inset:5px;border:1px solid currentColor;border-radius:50%;opacity:.6}
+.hp-carimbo small{font-family:var(--font-mono);font-size:9px;font-weight:400;letter-spacing:.04em}
+.hp-carta[data-etapa="no-ar"] .hp-carta-folha{opacity:0;transform:translateY(40px) scale(.94) rotate(-1.2deg)}
+.hp-carta[data-etapa="no-ar"] .hp-carta-ar{opacity:1}
+.hp-carta[data-etapa="no-ar"] .hp-janela{opacity:1;transform:none}
+.hp-carta[data-etapa="no-ar"] .hp-carimbo{opacity:.92;transform:scale(1) rotate(-12deg)}
+
+@keyframes hp-sobe{from{transform:translateY(105%)}}
+@keyframes hp-desce{from{transform:translateY(-125%)}}
+@keyframes hp-retrato{from{clip-path:inset(100% 0 0 0);scale:1.06}to{clip-path:inset(0 0 0 0);scale:1}}
+@keyframes hp-escreve{from{opacity:0;transform:translateY(.45em);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:none;clip-path:inset(-20% -5% -35% -5%)}}
+@keyframes hp-traca{from{transform:scaleX(0)}}
+@keyframes hp-respira{0%{opacity:.55;transform:scale(1)}70%,100%{opacity:0;transform:scale(3)}}
+@keyframes hp-abre{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(-30% -30% -30% -30%)}}
+@keyframes hp-desliza{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(-10% -10% -10% -10%)}}
+@keyframes hp-pisca{50%{opacity:0}}
+@keyframes hp-sublinha{from{transform:scaleX(0);transform-origin:left}to{transform:scaleX(1);transform-origin:left}}
+
+/* Celular: sem o card de projetos e com texto mais curto e menor. */
+@media (max-width:639.98px){
+.hp-projetos{display:none}
+.hp-lona{grid-template-areas:'figura' 'intro'}
+.hp-status{margin-bottom:14px}
+.hp-titulo{margin-bottom:18px;font-size:clamp(1.8rem,7.4vw,2.15rem)}
+.hp-traco{margin-bottom:18px}
+.hp-desc{margin-bottom:24px;font-size:14px}
+.hp-desc-mais{display:none}
+}
+@media (max-width:1199.98px){
+.hp-acoes{flex-direction:column;align-items:stretch;gap:6px}
+.hp-cta{justify-content:space-between}
+.hp-link{align-self:center}
+}
+@media (min-width:640px) and (max-width:1199.98px){
+.hp-lona{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:'figura figura' 'intro projetos';column-gap:32px;align-items:start}
+.hp-figura{width:min(100%,600px);justify-self:center}
+}
+
+/* Tela larga e deitada: a composição completa, medida numa grade de 1280 em unidades de --u.
+   --t é o topo do nome, --ph a altura do retrato e --l2 o topo de VITÓRIA. */
+@media (min-width:1200px) and (min-aspect-ratio:5/4){
+#inicio .hero-conteudo{padding:96px 40px 0}
+.hp{min-height:max(calc(min(100cqw - 80px,1240px) * 690 / 1240),680px)}
+#inicio .hero-moldura{min-height:min(calc(100svh - 32px),1080px)}
+/* A lona é absoluta para ter altura definida: só assim 100cqh mede o espaço real abaixo do menu. */
+.hp-lona{--u:max(min(100cqw / 1280,100cqh / 690),100cqw / 1600);--cab:calc(40 * var(--u));--fmax:calc(900 * var(--u));--t:max(calc(8 * var(--u)),calc(100cqh - var(--fmax) - var(--cab)));--ph:min(calc(100cqh - var(--t) - var(--cab)),var(--fmax));--pl:calc(312 * var(--u));--l2:calc(var(--t) + 282 * var(--u));--l2b:calc(var(--l2) + 202 * var(--u));position:absolute;inset:0;display:block;padding:0;container-type:size}
+.hp-figura{display:contents;container-type:normal}
+.hp-figura::after{display:none}
+.hp-camada{position:absolute;inset:0;display:block;pointer-events:none}
+.hp-tinta{display:none}
+/* O nome fica sempre por trás da foto: ANA e VITÓRIA embaixo, retrato na frente. */
+.hp-c-n1,.hp-c-n2{z-index:0}
+.hp-c-foto{z-index:2}
+.hp-nome{position:static;display:block}
+.hp-n1,.hp-n2{position:absolute;margin:0}
+.hp-n1{top:calc(var(--t) - .11em);left:-.018em;font-size:calc(360 * var(--u));translate:calc(var(--px) * -6px) calc(var(--py) * -2.4px)}
+.hp-n2{top:calc(var(--l2) - .11em);right:-.018em;font-size:calc(280 * var(--u));translate:calc(var(--px) * -9px) calc(var(--py) * -2.7px)}
+.hp-retrato{position:absolute;top:auto;right:auto;bottom:0;left:var(--pl);margin:0;height:var(--ph);translate:calc(var(--px) * 14px) 0;-webkit-mask-image:linear-gradient(to bottom,black 76%,transparent 99%);mask-image:linear-gradient(to bottom,black 76%,transparent 99%)}
+.hp-intro{position:absolute;top:calc(var(--t) + 286 * var(--u));left:0;width:calc(292 * var(--u))}
+.hp-status{margin-bottom:calc(14 * var(--u));font-size:max(10px,calc(11 * var(--u)))}
+.hp-titulo{margin-bottom:calc(20 * var(--u));font-size:max(24px,calc(34 * var(--u)))}
+.hp-traco{width:calc(52 * var(--u));margin-bottom:calc(20 * var(--u))}
+.hp-desc{margin-bottom:calc(20 * var(--u));font-size:max(14px,calc(15 * var(--u)))}
+.hp-projetos{position:absolute;top:var(--t);right:0;width:calc(330 * var(--u))}
+.hp-proj-moldura{aspect-ratio:auto;height:calc(196 * var(--u));border-radius:calc(12 * var(--u))}
+.hp-proj-legenda{margin-top:calc(9 * var(--u))}
+.hp-proj-nome{font-size:max(13px,calc(14 * var(--u)))}
+.hp-proj-tipo{font-size:max(11px,calc(12.5 * var(--u)))}
+.hp-carta{display:block;position:absolute;top:calc(var(--l2b) + 22 * var(--u));left:calc(var(--pl) + var(--ph) * .6523 + 24 * var(--u));right:0;bottom:0}
+.hp-carta-dentro{min-height:0;padding:calc(8 * var(--u)) calc(16 * var(--u)) 0}
+.hp-carta-folha{padding:calc(18 * var(--u)) calc(22 * var(--u)) calc(14 * var(--u));border-radius:4px 4px 0 0}
+.hp-carta-rotulo,.hp-carta-meta{font-size:max(9.5px,calc(10.5 * var(--u)))}
+.hp-selo{top:calc(12 * var(--u));right:calc(14 * var(--u));width:max(54px,calc(62 * var(--u)));height:max(54px,calc(62 * var(--u)));font-size:max(8px,calc(9 * var(--u)))}
+.hp-carta-ola{margin-top:calc(14 * var(--u));font-size:max(13px,calc(15 * var(--u)))}
+.hp-carta-texto{padding-right:calc(62 * var(--u));font-size:max(13px,calc(15 * var(--u)))}
+.hp-carta-meta{margin-top:calc(8 * var(--u))}
+.hp-carta-ar{gap:calc(10 * var(--u))}
+.hp-janela{width:auto;height:min(calc(132 * var(--u)),calc(100% - 40px))}
+.hp-janela-linhas{gap:calc(7 * var(--u));padding:calc(12 * var(--u))}
+.hp-carimbo{width:calc(66 * var(--u));height:calc(66 * var(--u));right:-12%;bottom:-8%;font-size:max(9px,calc(11 * var(--u)))}
+/* A luz: os originais ficam fora do círculo e as cópias (contorno e duotone) dentro dele. */
+.hp[data-luz] .hp-tinta{display:block}
+.hp[data-luz] .hp-base{-webkit-mask-image:radial-gradient(circle var(--lr) at var(--lx) var(--ly),transparent calc(var(--lr) - 1px),black calc(var(--lr) + 1px));mask-image:radial-gradient(circle var(--lr) at var(--lx) var(--ly),transparent calc(var(--lr) - 1px),black calc(var(--lr) + 1px))}
+.hp[data-luz] .hp-tinta{-webkit-mask-image:radial-gradient(circle var(--lr) at var(--lx) var(--ly),black calc(var(--lr) + 1px),transparent calc(var(--lr) + 2px));mask-image:radial-gradient(circle var(--lr) at var(--lx) var(--ly),black calc(var(--lr) + 1px),transparent calc(var(--lr) + 2px))}
+.hp-tinta .hp-n1,.hp-tinta .hp-n2{color:transparent;-webkit-text-stroke:1.5px var(--lavender)}
+.hp-tinta .hp-n2{-webkit-text-stroke-color:var(--mist)}
+.hp-tinta .hp-retrato{filter:url(#hp-duotone);animation:none}
+}
+.site-header .nav-shell{animation:rise .8s cubic-bezier(.16,1,.3,1) both}
+@keyframes aparecer{from{opacity:0}to{opacity:1}}
+@keyframes aparecer-tela{from{opacity:0}to{opacity:.42}}
 #servicos [data-reveal]:first-child{align-items:flex-start!important}
 #servicos [data-reveal]:first-child>p{margin-top:8px!important}
 #servicos article{position:relative;min-height:0!important;padding:30px!important;background:linear-gradient(160deg,var(--ink-2),var(--ink-1))!important;border-color:var(--line)!important;box-shadow:0 18px 42px color-mix(in srgb,var(--ink-0) 30%,transparent)!important;transition:transform 220ms ease,border-color 220ms ease,box-shadow 220ms ease!important}
@@ -237,13 +422,8 @@ section[id]{scroll-margin-top:92px}
 #projetos [data-g3] .proj-meta{margin:14px 0 0;padding-top:14px;border-top:1px solid var(--line);font-family:var(--font-mono);font-size:12px;line-height:1.6;color:var(--tx-muted)}
 #projetos [data-g3] .proj-meta b{font-weight:500;color:var(--c)}
 #projetos [data-g3]>a[href*="cetap"] .proj-meta b{color:var(--proj-cetap-soft)}
-#inicio .promessas{list-style:none;margin:44px 0 0;padding:0;display:grid;border-top:1px solid color-mix(in srgb,var(--lavender) 18%,transparent)}
-#inicio .promessas li{display:grid;gap:4px;padding:16px 0;border-bottom:1px solid color-mix(in srgb,var(--lavender) 12%,transparent)}
-#inicio .promessa-titulo{font-family:var(--font-display);font-size:22px;line-height:1.15;color:var(--mist)}
-#inicio .promessa-texto{font-size:14px;line-height:1.55;color:var(--tx-soft)}
-#inicio [data-hero]{padding-bottom:72px!important}
 #servicos{padding-top:80px!important}
-@media (max-width:600px){#inicio [data-hero]{padding-bottom:48px!important}#servicos{padding-top:64px!important}}
+@media (max-width:600px){#servicos{padding-top:64px!important}}
 #projetos .carrossel{--cf-card:min(400px,78vw);position:relative;overflow:hidden;margin:0 -24px;padding:0;cursor:grab;touch-action:pan-y;user-select:none;perspective:calc(var(--cf-card) * 3)}
 #projetos .carrossel[data-arrastando]{cursor:grabbing}
 #projetos .carrossel img{-webkit-user-drag:none;user-select:none}
@@ -261,6 +441,13 @@ section[id]{scroll-margin-top:92px}
 #projetos .car-ponto span{display:block;width:8px;height:8px;border-radius:999px;background:color-mix(in srgb,var(--lavender) 28%,transparent);transition:width 250ms cubic-bezier(.23,1,.32,1),background 250ms}
 #projetos .car-ponto[aria-selected="true"] span{width:26px;background:var(--lavender)}
 @media (prefers-reduced-motion:reduce){#projetos .car-ponto span,#projetos .car-btn{transition:none}}
+#projetos .proj-abas{display:flex;flex-wrap:wrap;gap:6px;width:max-content;max-width:100%;margin:0 0 8px;padding:4px;border-radius:999px;background:color-mix(in srgb,var(--mist) 3%,transparent);border:1px solid color-mix(in srgb,var(--lavender) 12%,transparent)}
+#projetos .proj-aba{padding:10px 18px;border:1px solid transparent;border-radius:999px;background:transparent;color:var(--tx-body);font:500 14px/1 var(--font-body);cursor:pointer;transition:color 180ms,background 180ms,border-color 180ms}
+#projetos .proj-aba:hover{color:var(--mist)}
+#projetos .proj-aba[aria-selected="true"]{color:var(--mist);background:color-mix(in srgb,var(--brand) 55%,transparent);border-color:color-mix(in srgb,var(--lavender) 22%,transparent)}
+#projetos .proj-aba:focus-visible{outline:2px solid var(--lavender);outline-offset:2px}
+#projetos .car-controles[data-sozinho]{visibility:hidden}
+@media (max-width:600px){#projetos .proj-abas{width:100%;justify-content:space-between}#projetos .proj-aba{flex:auto;padding:10px 6px;font-size:12.5px;white-space:nowrap}}
 #processo{max-width:none!important;margin:112px 0 0!important;padding:0!important;background:radial-gradient(ellipse 50% 120% at 0% 0%,color-mix(in srgb,var(--brand) 20%,transparent),transparent 60%),var(--ink-1);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 #processo>div{position:relative;max-width:1228px;margin:0 auto;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important}
 #processo>div>div:first-child{padding:80px 24px 32px!important}
@@ -284,7 +471,6 @@ section[id]{scroll-margin-top:92px}
 #sobre .skills li:first-child .skill-nome{font-size:28px}
 #sobre .skills li:first-child .skill-desc{color:var(--tx-body)}
 @media (prefers-reduced-motion:reduce){#sobre .skills li,#sobre .skill-ico{transition:none}}
-.foto-legenda{white-space:nowrap}
 #processo>div>*{position:relative;z-index:1}
 #processo [data-process-rail]>div:hover{background:color-mix(in srgb,var(--brand) 8%,transparent)!important}
 #contato{position:relative}
@@ -334,8 +520,6 @@ section[id]{scroll-margin-top:92px}
 .site-footer .foot-mark.is-hover .fm-reveal{opacity:1}
 @media (prefers-reduced-motion:reduce){.site-footer .fm-draw{transition:none;stroke-dashoffset:0}}
 @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
-@keyframes drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
-@keyframes halo{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:.85;transform:scale(1.04)}}
 @property --frame-angle{syntax:"<angle>";inherits:false;initial-value:0deg}
 [data-rail]{scrollbar-width:none}
 [data-rail]::-webkit-scrollbar{display:none}
@@ -362,11 +546,6 @@ section[id]{scroll-margin-top:92px}
 #processo [data-process-rail]>div>span:first-child::before{animation:brotar ease-out both;animation-timeline:view();animation-range:entry 20% entry 80%}
 }
 @media (max-width:960px){
-[data-hero]{grid-template-columns:1fr!important;gap:56px!important;padding-top:124px!important}
-[data-hero]{gap:0!important}
-[data-hero-copy]{display:contents}
-[data-hero-art]{order:2;margin-top:48px}
-#inicio .promessas{order:3}
 [data-g3]{grid-template-columns:1fr!important}
 .sobre-texto{grid-template-columns:1fr;gap:0}
 .sobre-skills{padding-top:0}
@@ -376,7 +555,6 @@ section[id]{scroll-margin-top:92px}
 #sobre .skill-ico svg{width:19px;height:19px}
 #sobre .skills li:first-child .skill-nome{font-size:24px}
 [data-g2]{grid-template-columns:1fr!important}
-[data-float]{display:none!important}
 [data-cta]{grid-template-columns:1fr!important}
 [data-process-rail]{grid-template-columns:repeat(2,minmax(0,1fr))!important;overflow:visible!important}
 [data-process-rail]::before{left:8%;right:8%}
@@ -386,17 +564,16 @@ section[id]{scroll-margin-top:92px}
 .site-footer .foot-grid{grid-template-columns:1fr 1fr}
 .site-footer .foot-grid>div:first-child{grid-column:1/-1}
 }
-@media (max-width:600px){
-.foto-legenda{letter-spacing:.04em!important;left:16px!important;right:16px!important;bottom:14px!important}
-.foto-legenda>span:first-child{display:none}
-}
 @media (max-width:380px){
 .site-header .nav-name{display:none}
 }
 @media (max-width:600px){
 .site-header{padding:10px 16px 0}
 .site-header .nav-name{font-size:21px}
-.site-header .nav-cta{padding:10px 16px}
+.site-header .nav-cta{padding:9px 14px;gap:7px;font-size:13px}
+.site-header .nav-cta svg{width:17px;height:17px}
+.site-header .cta-longo{display:none}
+#contato a[href^="https://wa.me"]{box-sizing:border-box;width:100%;justify-content:center;min-height:54px;padding:0 22px!important;white-space:nowrap}
 [data-process-rail]{display:grid!important;grid-template-columns:1fr!important;overflow:visible!important;padding:8px 24px 30px!important}
 [data-process-rail]::before{display:none}
 [data-process-rail]>div{min-height:0!important;padding:0 0 26px 30px!important}
@@ -439,40 +616,93 @@ section[id]{scroll-margin-top:92px}
 <a href="#sobre">Sobre mim</a>
 <a href="#faq">Dúvidas</a>
 </nav>
-<a href="https://wa.me/5592992575734?text=Oi%2C%20Ana!%20Vi%20seu%20site%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noreferrer" class="nav-cta"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Chamar no WhatsApp</a>
+<a href="https://wa.me/5592992575734?text=Oi%2C%20Ana!%20Vi%20seu%20site%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noreferrer" class="nav-cta"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><span><span class="cta-longo">Chamar no </span>WhatsApp</span></a>
 </div>
 </header>
 
 <main id="conteudo">
-<section id="inicio" style="position:relative;isolation:isolate;overflow:hidden;background:var(--ink-0)">
-<canvas ref="{{ canvasRef }}" aria-hidden="true" style="position:absolute;inset:0;z-index:0;width:100%;height:100%;pointer-events:none;opacity:0.42"></canvas>
-<div aria-hidden="true" style="position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 60% 55% at 72% 34%,color-mix(in srgb,var(--brand) 42%,transparent),transparent 70%),radial-gradient(ellipse 45% 45% at 6% 92%,color-mix(in srgb,var(--lavender) 32%,transparent),transparent 70%)"></div>
-<div data-hero style="position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:148px 24px 104px;display:grid;grid-template-columns:1.06fr 0.94fr;gap:clamp(44px,6vw,88px);align-items:center">
-<div data-hero-copy style="animation:rise 1s cubic-bezier(.16,1,.3,1) .08s both">
-<h1 style="margin:0;font-family:var(--font-display);font-weight:400;font-size:clamp(3rem,6.2vw,5.2rem);line-height:1.0;letter-spacing:-0.015em;text-wrap:pretty">Sites que transmitem <em style="color:var(--lavender)">confiança</em> antes da primeira palavra.</h1>
-<p style="margin:26px 0 0;max-width:50ch;font-size:17px;line-height:1.7;color:var(--tx-body)">Sou a Ana Vitória, designer. Crio sites, landing pages e packs de artes que mostram o seu negócio com clareza e fazem as pessoas certas chamarem você.</p>
-<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:34px">
-<a href="https://wa.me/5592992575734?text=Oi%2C%20Ana!%20Vi%20seu%20site%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noreferrer" data-whatsapp style="display:inline-flex;align-items:center;gap:10px;padding:22px 42px;border-radius:999px;background:var(--brand);border:1px solid color-mix(in srgb,var(--lavender) 30%,transparent);color:var(--mist);font-size:19px;font-weight:500;text-decoration:none;box-shadow:0 12px 28px color-mix(in srgb,var(--ink-0) 35%,transparent);transition:background 200ms,border-color 200ms,transform 200ms" style-hover="background:var(--brand-dark);border-color:var(--lavender);transform:translateY(-2px)"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Chamar no WhatsApp</a>
-<a href="#projetos" style="display:inline-flex;align-items:center;gap:10px;padding:17px 28px;border-radius:999px;border:1px solid color-mix(in srgb,var(--lavender) 28%,transparent);color:var(--mist);font-size:15px;font-weight:500;text-decoration:none;transition:background 200ms,border-color 200ms,transform 200ms" style-hover="background:color-mix(in srgb,var(--lavender) 8%,transparent);border-color:var(--lavender);transform:translateY(-2px)">Ver projetos</a>
+<section id="inicio">
+<div class="hero-moldura">
+<canvas ref="{{ canvasRef }}" aria-hidden="true" class="hero-fundo"></canvas>
+<div aria-hidden="true" class="hero-fundo hero-brilho"></div>
+<div class="hero-conteudo">
+<div class="hp" ref="{{ heroStageRef }}">
+<div class="hp-lona">
+<div class="hp-figura">
+<div class="hp-camada hp-c-n1 hp-base">
+<p class="hp-nome" aria-hidden="true"><span class="hp-n1"><span class="hp-m"><span style="--i:0">A</span></span><span class="hp-m"><span style="--i:1">N</span></span><span class="hp-m"><span style="--i:2">A</span></span></span></p>
 </div>
-<ul data-pilares class="promessas">
-<li><span class="promessa-titulo">Você fala direto comigo</span><span class="promessa-texto">Sem intermediário, do começo ao fim.</span></li>
-<li><span class="promessa-titulo">Pensada primeiro no celular</span><span class="promessa-texto">Testo cada seção no celular antes do computador.</span></li>
-<li><span class="promessa-titulo">Revisão até ficar claro</span><span class="promessa-texto">E 7 dias de acompanhamento depois da entrega.</span></li>
-</ul>
+<div class="hp-camada hp-c-n1 hp-tinta" aria-hidden="true">
+<p class="hp-nome"><span class="hp-n1">ANA</span></p>
 </div>
-<div data-hero-art style="position:relative;animation:rise 1s cubic-bezier(.16,1,.3,1) .26s both">
-<div aria-hidden="true" style="position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:104%;aspect-ratio:1;border-radius:999px;background:radial-gradient(circle,color-mix(in srgb,var(--highlight) 32%,transparent),color-mix(in srgb,var(--brand) 18%,transparent) 52%,transparent 72%);animation:halo 7s ease-in-out infinite;z-index:0"></div>
-<div aria-hidden="true" style="position:absolute;left:-6%;top:8%;width:118%;aspect-ratio:1;border:1px solid color-mix(in srgb,var(--lavender) 16%,transparent);border-radius:999px;z-index:0"></div>
-<div style="position:relative;z-index:1;border-radius:28px 28px 28px 6px;overflow:hidden;aspect-ratio:4/5;border:1px solid color-mix(in srgb,var(--lavender) 26%,transparent);box-shadow:0 34px 80px color-mix(in srgb,var(--ink-0) 60%,transparent)">
-<img src="assets/photos/ana-hero-4x5.jpg" alt="Ana Vitória, designer" style="width:100%;height:100%;object-fit:cover;filter:saturate(0.88) contrast(1.05)">
-<div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(to top,color-mix(in srgb,var(--ink-0) 78%,transparent),color-mix(in srgb,var(--ink-0) 5%,transparent) 52%)"></div>
-<div class="foto-legenda" style="position:absolute;left:22px;right:22px;bottom:20px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-family:var(--font-mono);font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--lavender-soft)"><span>Manaus · AM</span><span style="color:var(--highlight)">disponível para projetos</span></div>
+<div class="hp-camada hp-c-foto hp-base">
+<img class="hp-retrato" src="assets/photos/ana-recorte.webp" srcset="assets/photos/ana-recorte-480.webp 480w, assets/photos/ana-recorte.webp 743w" sizes="(min-width:1200px) 520px, 70vw" width="743" height="1139" alt="Ana Vitória sorrindo, de blusa vermelha" fetchpriority="high" decoding="async">
 </div>
-<a data-float href="https://www.instagram.com/anav_web/" target="_blank" rel="noreferrer" style="text-decoration:none;position:absolute;z-index:2;left:-44px;top:16%;display:flex;align-items:center;gap:12px;padding:13px 17px;border-radius:14px;background:color-mix(in srgb,var(--ink-1) 72%,transparent);backdrop-filter:saturate(140%) blur(14px);border:1px solid color-mix(in srgb,var(--lavender) 22%,transparent);box-shadow:0 18px 40px color-mix(in srgb,var(--ink-0) 45%,transparent);animation:drift 6s ease-in-out infinite">
-<span style="display:grid;place-items:center;width:34px;height:34px;border-radius:999px;background:color-mix(in srgb,var(--highlight) 16%,transparent);color:var(--highlight);font-size:15px">✦</span>
-<span style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--tx-muted);line-height:1.6">instagram<br><span style="color:var(--mist)">@anav_web</span></span><span class="sr-only">, abre em nova aba</span>
+<div class="hp-camada hp-c-foto hp-tinta" aria-hidden="true">
+<img class="hp-retrato" src="assets/photos/ana-recorte.webp" srcset="assets/photos/ana-recorte-480.webp 480w, assets/photos/ana-recorte.webp 743w" sizes="(min-width:1200px) 520px, 70vw" width="743" height="1139" alt="" decoding="async">
+</div>
+<div class="hp-camada hp-c-n2 hp-base">
+<p class="hp-nome" aria-hidden="true"><span class="hp-n2"><span class="hp-m"><span style="--i:6">V</span></span><span class="hp-m"><span style="--i:5">I</span></span><span class="hp-m"><span style="--i:4">T</span></span><span class="hp-m"><span style="--i:3">Ó</span></span><span class="hp-m"><span style="--i:2">R</span></span><span class="hp-m"><span style="--i:1">I</span></span><span class="hp-m"><span style="--i:0">A</span></span></span></p>
+</div>
+<div class="hp-camada hp-c-n2 hp-tinta" aria-hidden="true">
+<p class="hp-nome"><span class="hp-n2">VITÓRIA</span></p>
+</div>
+</div>
+
+<div class="hp-intro">
+<p class="hp-status"><span class="hp-ponto" aria-hidden="true"></span>Disponível para projetos</p>
+<h1 class="hp-titulo"><span>Sites que transmitem</span><span><em>confiança</em> antes da</span><span>primeira palavra.</span></h1>
+<hr class="hp-traco">
+<p class="hp-desc">Sou a Ana Vitória, designer em Manaus. Crio sites, landing pages e packs de artes<span class="hp-desc-mais"> que mostram o seu negócio com clareza e fazem as pessoas certas chamarem você</span>.</p>
+<div class="hp-acoes">
+<a href="https://wa.me/5592992575734?text=Oi%2C%20Ana!%20Vi%20seu%20site%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noreferrer" data-whatsapp class="hp-cta"><span>Chamar no WhatsApp</span><span class="hp-disco" aria-hidden="true"><svg class="hp-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg><svg class="hp-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span><span class="sr-only">, abre em nova aba</span></a>
+<a href="#projetos" class="hp-link">Ver projetos</a>
+</div>
+</div>
+
+<a href="#projetos" class="hp-projetos" data-hero-projetos aria-label="Ver os principais projetos">
+<span class="hp-proj-moldura" aria-hidden="true">
+<span class="hp-proj-selo">Principais projetos</span>
+<span class="hp-proj-palco">
+<img src="assets/projects/casa-pipo-capa-800.webp" width="800" height="533" alt="" decoding="async" data-estado="ativo" data-nome="Casa Pipo" data-tipo="pet shop">
+<img src="assets/projects/laisconsuelo-capa-800.webp" width="800" height="533" alt="" loading="lazy" decoding="async" data-nome="Laís Consuelo" data-tipo="estética">
+<img src="assets/projects/cetap-capa-800.webp" width="800" height="533" alt="" loading="lazy" decoding="async" data-nome="CETAP" data-tipo="educação">
+<img src="assets/projects/mimo-gelato-capa-800.webp" width="800" height="533" alt="" loading="lazy" decoding="async" data-nome="Mimo Gelato" data-tipo="gelateria">
+<img src="assets/projects/espanica-capa-800.webp" width="800" height="533" alt="" loading="lazy" decoding="async" data-nome="Espanica" data-tipo="escola de idiomas">
+<img src="assets/projects/roberto-vilas-capa-800.webp" width="800" height="505" alt="" loading="lazy" decoding="async" data-nome="Roberto Vilas" data-tipo="salão e barbearia">
+</span>
+</span>
+<span class="hp-proj-legenda" aria-hidden="true">
+<span class="hp-proj-nome" data-proj-nome>Casa Pipo</span>
+<span class="hp-proj-tipo" data-proj-tipo>pet shop</span>
+<span class="hp-disco"><svg class="hp-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg><svg class="hp-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></span>
+</span>
 </a>
+
+<div class="hp-carta" data-hero-carta data-etapa="digitando" role="group" aria-label="Recado do seu site">
+<p class="sr-only">Querido cliente, você entende o que eu faço logo na primeira tela.</p>
+<ol style="display:none" data-carta-lista>
+<li>Você entende o que eu faço logo na primeira tela.</li>
+<li>Você me encontra fácil, direto do celular.</li>
+<li>Você vê o meu trabalho com calma e clareza.</li>
+<li>Você me chama no WhatsApp com um toque.</li>
+</ol>
+<div class="hp-carta-dentro" aria-hidden="true">
+<div class="hp-carta-folha">
+<p class="hp-carta-rotulo">Recado do seu site</p>
+<span class="hp-selo">Pronto para o ar</span>
+<p class="hp-carta-ola">Querido cliente,</p>
+<p class="hp-carta-texto"><span data-carta-texto></span><span class="hp-cursor"></span></p>
+<p class="hp-carta-meta" data-carta-meta>Recado 01 / 04</p>
+</div>
+<div class="hp-carta-ar">
+<p class="hp-carta-rotulo" data-carta-data>Site publicado</p>
+<span class="hp-janela"><span class="hp-janela-barra"><i></i><i></i><i></i><b>seunegocio.com.br</b></span><span class="hp-janela-linhas"><i></i><i></i><i></i><i></i></span><span class="hp-carimbo">No ar</span></span>
+</div>
+</div>
+</div>
+</div>
+</div>
 </div>
 </div>
 </section>
@@ -509,33 +739,62 @@ section[id]{scroll-margin-top:92px}
 <p style="margin:0;max-width:42ch;font-size:15px;line-height:1.7;color:var(--tx-soft)">Cada negócio precisa ser reconhecido do seu jeito. Por isso cada projeto tem um visual próprio.</p>
 </div>
 </div>
+<div class="proj-abas" role="tablist" aria-label="Filtrar projetos"><button type="button" role="tab" class="proj-aba" data-filtro="todos" aria-selected="true">Todos</button><button type="button" role="tab" class="proj-aba" data-filtro="identidade" aria-selected="false">Identidade visual</button><button type="button" role="tab" class="proj-aba" data-filtro="sites" aria-selected="false">Sites</button><button type="button" role="tab" class="proj-aba" data-filtro="redes" aria-selected="false">Redes sociais</button></div>
 <div data-g3 class="carrossel" ref="{{ carouselRef }}" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Projetos. Arraste para o lado ou use as setas do teclado.">
-<a href="https://laisconsuelobiomed.com.br/" target="_blank" rel="noreferrer" style="display:block;overflow:hidden;border-radius:28px;background:var(--ink-1);border:1px solid color-mix(in srgb,var(--lavender) 14%,transparent);color:inherit;text-decoration:none;transition:transform 200ms cubic-bezier(.4,0,.2,1),border-color 200ms,box-shadow 200ms" style-hover="transform:translateY(-3px);border-color:color-mix(in srgb,var(--highlight) 45%,transparent);box-shadow:0 24px 56px color-mix(in srgb,var(--ink-0) 55%,transparent)">
-<div style="position:relative;height:262px;overflow:hidden;background:var(--ink-2)"><img src="assets/projects/laisconsuelo-desktop.png" alt="Site da Laís Consuelo Biomed" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:top;transition:transform 550ms cubic-bezier(.16,1,.3,1)" style-hover="transform:scale(1.05)"><span style="position:absolute;top:16px;left:16px;padding:6px 12px;border-radius:999px;background:color-mix(in srgb,var(--ink-0) 66%,transparent);backdrop-filter:blur(10px);font-family:var(--font-mono);font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--lavender-soft)">estética</span></div>
+<a href="projetos/cetap/" data-cat="identidade sites" style="display:block;overflow:hidden;border-radius:28px;background:var(--ink-1);border:1px solid color-mix(in srgb,var(--lavender) 14%,transparent);color:inherit;text-decoration:none;transition:transform 200ms cubic-bezier(.4,0,.2,1),border-color 200ms,box-shadow 200ms" style-hover="transform:translateY(-3px);border-color:color-mix(in srgb,var(--highlight) 45%,transparent);box-shadow:0 24px 56px color-mix(in srgb,var(--ink-0) 55%,transparent)">
+<div style="position:relative;height:262px;overflow:hidden;background:var(--ink-2)"><img src="assets/projects/cetap-capa-800.webp" alt="Nova marca do CETAP" loading="lazy" decoding="async" width="800" height="533" style="width:100%;height:100%;object-fit:cover;object-position:center;transition:transform 550ms cubic-bezier(.16,1,.3,1)" style-hover="transform:scale(1.05)"><span style="position:absolute;top:16px;left:16px;padding:6px 12px;border-radius:999px;background:color-mix(in srgb,var(--ink-0) 62%,transparent);backdrop-filter:blur(10px);font-family:var(--font-mono);font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--lavender-soft)">educação</span></div>
+<div style="padding:24px">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><h3 style="margin:0;font-family:var(--font-display);font-weight:400;font-size:26px;line-height:1.05">CETAP</h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;color:var(--highlight)"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg><span class="sr-only">, ver o projeto</span></div>
+<p class="proj-goal">Uma marca feita das próprias letras do nome e um site que mostra os cursos com clareza.</p><p class="proj-meta"><b>Identidade visual</b> · Site</p>
+</div>
+</a>
+<a href="https://laisconsuelobiomed.com.br/" target="_blank" rel="noreferrer" data-cat="sites" style="display:block;overflow:hidden;border-radius:28px;background:var(--ink-1);border:1px solid color-mix(in srgb,var(--lavender) 14%,transparent);color:inherit;text-decoration:none;transition:transform 200ms cubic-bezier(.4,0,.2,1),border-color 200ms,box-shadow 200ms" style-hover="transform:translateY(-3px);border-color:color-mix(in srgb,var(--highlight) 45%,transparent);box-shadow:0 24px 56px color-mix(in srgb,var(--ink-0) 55%,transparent)">
+<div style="position:relative;height:262px;overflow:hidden;background:var(--ink-2)"><img src="assets/projects/laisconsuelo-capa-800.webp" alt="Site da Laís Consuelo Biomed" loading="lazy" decoding="async" width="800" height="533" style="width:100%;height:100%;object-fit:cover;object-position:center;transition:transform 550ms cubic-bezier(.16,1,.3,1)" style-hover="transform:scale(1.05)"><span style="position:absolute;top:16px;left:16px;padding:6px 12px;border-radius:999px;background:color-mix(in srgb,var(--ink-0) 62%,transparent);backdrop-filter:blur(10px);font-family:var(--font-mono);font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--lavender-soft)">estética</span></div>
 <div style="padding:24px">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><h3 style="margin:0;font-family:var(--font-display);font-weight:400;font-size:26px;line-height:1.05">Laís Consuelo Biomed</h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;color:var(--highlight)"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg><span class="sr-only">, abre em nova aba</span></div>
-<p class="proj-goal">Uma página leve e acolhedora para apresentar os atendimentos de biomedicina estética.</p><p class="proj-meta"><b>Cliente</b> · Manaus</p>
+<p class="proj-goal">Uma página leve e acolhedora para apresentar os atendimentos de biomedicina estética.</p><p class="proj-meta"><b>Site</b> · Landing page</p>
 </div>
 </a>
-<a href="https://cetapcursos.com.br/" target="_blank" rel="noreferrer" style="display:block;overflow:hidden;border-radius:28px;background:var(--ink-1);border:1px solid color-mix(in srgb,var(--lavender) 14%,transparent);color:inherit;text-decoration:none;transition:transform 200ms cubic-bezier(.4,0,.2,1),border-color 200ms,box-shadow 200ms" style-hover="transform:translateY(-3px);border-color:color-mix(in srgb,var(--highlight) 45%,transparent);box-shadow:0 24px 56px color-mix(in srgb,var(--ink-0) 55%,transparent)">
-<div style="position:relative;height:262px;overflow:hidden;background:var(--ink-2)"><img src="assets/cetap.jpg" alt="Site do Polo educacional CETAP" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:center;filter:saturate(.84) contrast(1.03);transition:transform 550ms cubic-bezier(.16,1,.3,1)" style-hover="transform:scale(1.05)"><div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(to top,color-mix(in srgb,var(--ink-0) 62%,transparent),color-mix(in srgb,var(--ink-0) 4%,transparent) 62%)"></div><span style="position:absolute;top:16px;left:16px;padding:6px 12px;border-radius:999px;background:color-mix(in srgb,var(--ink-0) 62%,transparent);backdrop-filter:blur(10px);font-family:var(--font-mono);font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--lavender-soft)">educação</span></div>
+<a href="projetos/espanica/" data-cat="identidade redes" style="display:block;overflow:hidden;border-radius:28px;background:var(--ink-1);border:1px solid color-mix(in srgb,var(--lavender) 14%,transparent);color:inherit;text-decoration:none;transition:transform 200ms cubic-bezier(.4,0,.2,1),border-color 200ms,box-shadow 200ms" style-hover="transform:translateY(-3px);border-color:color-mix(in srgb,var(--highlight) 45%,transparent);box-shadow:0 24px 56px color-mix(in srgb,var(--ink-0) 55%,transparent)">
+<div style="position:relative;height:262px;overflow:hidden;background:var(--ink-2)"><img src="assets/projects/espanica-capa-800.webp" alt="Nova marca da Espanica, escola de espanhol" loading="lazy" decoding="async" width="800" height="533" style="width:100%;height:100%;object-fit:cover;object-position:center;transition:transform 550ms cubic-bezier(.16,1,.3,1)" style-hover="transform:scale(1.05)"><span style="position:absolute;top:16px;left:16px;padding:6px 12px;border-radius:999px;background:color-mix(in srgb,var(--ink-0) 62%,transparent);backdrop-filter:blur(10px);font-family:var(--font-mono);font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--lavender-soft)">escola de idiomas</span></div>
 <div style="padding:24px">
-<div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><h3 style="margin:0;font-family:var(--font-display);font-weight:400;font-size:26px;line-height:1.05">Polo educacional CETAP</h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;color:var(--highlight)"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg><span class="sr-only">, abre em nova aba</span></div>
-<p class="proj-goal">Um site que mostra os cursos do polo de forma simples e organizada.</p><p class="proj-meta"><b>Cliente</b> · Tapauá e Manaus</p>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><h3 style="margin:0;font-family:var(--font-display);font-weight:400;font-size:26px;line-height:1.05">Espanica</h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;color:var(--highlight)"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg><span class="sr-only">, ver o projeto</span></div>
+<p class="proj-goal">Uma marca que une Espanha e Nicarágua, com posts no mesmo tom para o Instagram.</p><p class="proj-meta"><b>Identidade visual</b> · Instagram</p>
 </div>
 </a>
-<a href="https://nobre-navalha-barbearia.vercel.app/" target="_blank" rel="noreferrer" style="display:block;overflow:hidden;border-radius:28px;background:var(--ink-1);border:1px solid color-mix(in srgb,var(--lavender) 14%,transparent);color:inherit;text-decoration:none;transition:transform 200ms cubic-bezier(.4,0,.2,1),border-color 200ms,box-shadow 200ms" style-hover="transform:translateY(-3px);border-color:color-mix(in srgb,var(--highlight) 45%,transparent);box-shadow:0 24px 56px color-mix(in srgb,var(--ink-0) 55%,transparent)">
-<div style="position:relative;height:262px;overflow:hidden;background:var(--ink-2)"><img src="assets/projects/nobre-navalha-desktop.jpg" alt="Site da barbearia Nobre Navalha" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:34% center;filter:saturate(.82) contrast(1.04);transition:transform 550ms cubic-bezier(.16,1,.3,1)" style-hover="transform:scale(1.05)"><div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(to top,color-mix(in srgb,var(--ink-0) 65%,transparent),color-mix(in srgb,var(--ink-0) 4%,transparent) 62%)"></div><span style="position:absolute;top:16px;left:16px;padding:6px 12px;border-radius:999px;background:color-mix(in srgb,var(--ink-0) 62%,transparent);backdrop-filter:blur(10px);font-family:var(--font-mono);font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--lavender-soft)">barbearia</span></div>
+<a href="projetos/casa-pipo/" data-cat="identidade sites" style="display:block;overflow:hidden;border-radius:28px;background:var(--ink-1);border:1px solid color-mix(in srgb,var(--lavender) 14%,transparent);color:inherit;text-decoration:none;transition:transform 200ms cubic-bezier(.4,0,.2,1),border-color 200ms,box-shadow 200ms" style-hover="transform:translateY(-3px);border-color:color-mix(in srgb,var(--highlight) 45%,transparent);box-shadow:0 24px 56px color-mix(in srgb,var(--ink-0) 55%,transparent)">
+<div style="position:relative;height:262px;overflow:hidden;background:var(--ink-2)"><img src="assets/projects/casa-pipo-capa-800.webp" alt="Marca da Casa Pipo, pet shop" loading="lazy" decoding="async" width="800" height="533" style="width:100%;height:100%;object-fit:cover;object-position:center;transition:transform 550ms cubic-bezier(.16,1,.3,1)" style-hover="transform:scale(1.05)"><span style="position:absolute;top:16px;left:16px;padding:6px 12px;border-radius:999px;background:color-mix(in srgb,var(--ink-0) 62%,transparent);backdrop-filter:blur(10px);font-family:var(--font-mono);font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--lavender-soft)">pet shop</span></div>
+<div style="padding:24px">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><h3 style="margin:0;font-family:var(--font-display);font-weight:400;font-size:26px;line-height:1.05">Casa Pipo</h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;color:var(--highlight)"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg><span class="sr-only">, ver o projeto</span></div>
+<p class="proj-goal">Uma marca alegre, com uma pata no lugar do o, e um site com a mesma energia.</p><p class="proj-meta"><b>Identidade visual</b> · Site</p>
+</div>
+</a>
+<a href="https://nobre-navalha-barbearia.vercel.app/" target="_blank" rel="noreferrer" data-cat="sites" style="display:block;overflow:hidden;border-radius:28px;background:var(--ink-1);border:1px solid color-mix(in srgb,var(--lavender) 14%,transparent);color:inherit;text-decoration:none;transition:transform 200ms cubic-bezier(.4,0,.2,1),border-color 200ms,box-shadow 200ms" style-hover="transform:translateY(-3px);border-color:color-mix(in srgb,var(--highlight) 45%,transparent);box-shadow:0 24px 56px color-mix(in srgb,var(--ink-0) 55%,transparent)">
+<div style="position:relative;height:262px;overflow:hidden;background:var(--ink-2)"><img src="assets/projects/nobre-navalha-capa-800.webp" alt="Site da barbearia Nobre Navalha" loading="lazy" decoding="async" width="800" height="533" style="width:100%;height:100%;object-fit:cover;object-position:center;transition:transform 550ms cubic-bezier(.16,1,.3,1)" style-hover="transform:scale(1.05)"><span style="position:absolute;top:16px;left:16px;padding:6px 12px;border-radius:999px;background:color-mix(in srgb,var(--ink-0) 62%,transparent);backdrop-filter:blur(10px);font-family:var(--font-mono);font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--lavender-soft)">barbearia</span></div>
 <div style="padding:24px">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><h3 style="margin:0;font-family:var(--font-display);font-weight:400;font-size:26px;line-height:1.05">Nobre Navalha</h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;color:var(--highlight)"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg><span class="sr-only">, abre em nova aba</span></div>
-<p class="proj-goal">Barbearia por assinatura, com planos claros e o WhatsApp à mão.</p><p class="proj-meta"><b>Cliente</b> · Curitiba</p>
+<p class="proj-goal">Barbearia por assinatura, com planos claros e o WhatsApp à mão.</p><p class="proj-meta"><b>Site</b> · Landing page</p>
 </div>
 </a>
-<a href="https://salaorobertovilas.com.br/" target="_blank" rel="noreferrer" style="display:block;overflow:hidden;border-radius:28px;background:var(--ink-1);border:1px solid color-mix(in srgb,var(--lavender) 14%,transparent);color:inherit;text-decoration:none;transition:transform 200ms cubic-bezier(.4,0,.2,1),border-color 200ms,box-shadow 200ms" style-hover="transform:translateY(-3px);border-color:color-mix(in srgb,var(--highlight) 45%,transparent);box-shadow:0 24px 56px color-mix(in srgb,var(--ink-0) 55%,transparent)">
-<div style="position:relative;height:262px;overflow:hidden;background:var(--ink-2)"><img src="assets/projects/roberto-vilas-desktop.jpg" alt="Site do salão e barbearia Roberto Vilas" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:34% center;filter:saturate(.82) contrast(1.04);transition:transform 550ms cubic-bezier(.16,1,.3,1)" style-hover="transform:scale(1.05)"><div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(to top,color-mix(in srgb,var(--ink-0) 65%,transparent),color-mix(in srgb,var(--ink-0) 4%,transparent) 62%)"></div><span style="position:absolute;top:16px;left:16px;padding:6px 12px;border-radius:999px;background:color-mix(in srgb,var(--ink-0) 62%,transparent);backdrop-filter:blur(10px);font-family:var(--font-mono);font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--lavender-soft)">salão e barbearia</span></div>
+<a href="projetos/coranel/" data-cat="identidade sites" style="display:block;overflow:hidden;border-radius:28px;background:var(--ink-1);border:1px solid color-mix(in srgb,var(--lavender) 14%,transparent);color:inherit;text-decoration:none;transition:transform 200ms cubic-bezier(.4,0,.2,1),border-color 200ms,box-shadow 200ms" style-hover="transform:translateY(-3px);border-color:color-mix(in srgb,var(--highlight) 45%,transparent);box-shadow:0 24px 56px color-mix(in srgb,var(--ink-0) 55%,transparent)">
+<div style="position:relative;height:262px;overflow:hidden;background:var(--ink-2)"><img src="assets/projects/coranel-capa-800.webp" alt="Monograma de Lívia Coranel, advocacia previdenciária" loading="lazy" decoding="async" width="800" height="533" style="width:100%;height:100%;object-fit:cover;object-position:center;transition:transform 550ms cubic-bezier(.16,1,.3,1)" style-hover="transform:scale(1.05)"><span style="position:absolute;top:16px;left:16px;padding:6px 12px;border-radius:999px;background:color-mix(in srgb,var(--ink-0) 62%,transparent);backdrop-filter:blur(10px);font-family:var(--font-mono);font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--lavender-soft)">advocacia</span></div>
+<div style="padding:24px">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><h3 style="margin:0;font-family:var(--font-display);font-weight:400;font-size:26px;line-height:1.05">Lívia Coranel</h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;color:var(--highlight)"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg><span class="sr-only">, ver o projeto</span></div>
+<p class="proj-goal">Um monograma elegante para advocacia previdenciária, com um site sóbrio e direto.</p><p class="proj-meta"><b>Identidade visual</b> · Site</p>
+</div>
+</a>
+<a href="https://anavitoriasouzab.github.io/mimo-gelato/" target="_blank" rel="noreferrer" data-cat="sites" style="display:block;overflow:hidden;border-radius:28px;background:var(--ink-1);border:1px solid color-mix(in srgb,var(--lavender) 14%,transparent);color:inherit;text-decoration:none;transition:transform 200ms cubic-bezier(.4,0,.2,1),border-color 200ms,box-shadow 200ms" style-hover="transform:translateY(-3px);border-color:color-mix(in srgb,var(--highlight) 45%,transparent);box-shadow:0 24px 56px color-mix(in srgb,var(--ink-0) 55%,transparent)">
+<div style="position:relative;height:262px;overflow:hidden;background:var(--ink-2)"><img src="assets/projects/mimo-gelato-capa-800.webp" alt="Site da gelateria Mimo" loading="lazy" decoding="async" width="800" height="533" style="width:100%;height:100%;object-fit:cover;object-position:center;transition:transform 550ms cubic-bezier(.16,1,.3,1)" style-hover="transform:scale(1.05)"><span style="position:absolute;top:16px;left:16px;padding:6px 12px;border-radius:999px;background:color-mix(in srgb,var(--ink-0) 62%,transparent);backdrop-filter:blur(10px);font-family:var(--font-mono);font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--lavender-soft)">gelateria</span></div>
+<div style="padding:24px">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><h3 style="margin:0;font-family:var(--font-display);font-weight:400;font-size:26px;line-height:1.05">Mimo Gelato</h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;color:var(--highlight)"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg><span class="sr-only">, abre em nova aba</span></div>
+<p class="proj-goal">Um site doce e colorido, com os sabores no centro de tudo.</p><p class="proj-meta"><b>Site</b> · Landing page</p>
+</div>
+</a>
+<a href="https://salaorobertovilas.com.br/" target="_blank" rel="noreferrer" data-cat="sites" style="display:block;overflow:hidden;border-radius:28px;background:var(--ink-1);border:1px solid color-mix(in srgb,var(--lavender) 14%,transparent);color:inherit;text-decoration:none;transition:transform 200ms cubic-bezier(.4,0,.2,1),border-color 200ms,box-shadow 200ms" style-hover="transform:translateY(-3px);border-color:color-mix(in srgb,var(--highlight) 45%,transparent);box-shadow:0 24px 56px color-mix(in srgb,var(--ink-0) 55%,transparent)">
+<div style="position:relative;height:262px;overflow:hidden;background:var(--ink-2)"><img src="assets/projects/roberto-vilas-capa-800.webp" alt="Site do salão e barbearia Roberto Vilas" loading="lazy" decoding="async" width="800" height="533" style="width:100%;height:100%;object-fit:cover;object-position:34% center;transition:transform 550ms cubic-bezier(.16,1,.3,1)" style-hover="transform:scale(1.05)"><span style="position:absolute;top:16px;left:16px;padding:6px 12px;border-radius:999px;background:color-mix(in srgb,var(--ink-0) 62%,transparent);backdrop-filter:blur(10px);font-family:var(--font-mono);font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--lavender-soft)">salão e barbearia</span></div>
 <div style="padding:24px">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:12px"><h3 style="margin:0;font-family:var(--font-display);font-weight:400;font-size:26px;line-height:1.05">Roberto Vilas</h3><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;color:var(--highlight)"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg><span class="sr-only">, abre em nova aba</span></div>
-<p class="proj-goal">Salão e barbearia onde o cliente pede orçamento direto pelo WhatsApp.</p><p class="proj-meta"><b>Cliente</b> · Manaus</p>
+<p class="proj-goal">Salão e barbearia onde o cliente pede orçamento direto pelo WhatsApp.</p><p class="proj-meta"><b>Site</b> · Landing page</p>
 </div>
 </a>
 </div>
@@ -714,6 +973,7 @@ class Component extends DCLogic {
   footerMark = React.createRef();
   footerCanvas = React.createRef();
   carousel = React.createRef();
+  heroStage = React.createRef();
 
   componentDidMount() {
     this._onScroll = () => {
@@ -730,6 +990,7 @@ class Component extends DCLogic {
     this.setupNav();
     this.setupFooterMark();
     this.setupCarousel();
+    this.setupHero();
     this._stops = [];
     if (this.props.heroConstellation !== false) this.bootCanvas(this.canvas);
     this.bootCanvas(this.footerCanvas);
@@ -830,6 +1091,249 @@ class Component extends DCLogic {
     };
   }
 
+  // Hero editorial: kerning das letras separadas, filtro duotone a partir dos tokens, profundidade e luz
+  // que seguem o mouse, capas dos projetos passando sozinhas e o recado que se escreve.
+  // Tudo para fora da tela ou em aba escondida; com movimento reduzido, fica parado no estado final.
+  setupHero() {
+    const hp = this.heroStage.current;
+    if (!hp) return;
+    const mm = (q) => window.matchMedia ? window.matchMedia(q) : { matches: false };
+    const reduce = mm('(prefers-reduced-motion: reduce)').matches;
+    const fino = mm('(hover: hover) and (pointer: fine)');
+    const comp = mm('(min-width: 1200px) and (min-aspect-ratio: 5/4)');
+    const limpar = [];
+    const timers = new Set();
+    let visivel = true;
+    const pendentes = new Set();
+    const agendar = (fn, ms) => {
+      const t = setTimeout(() => {
+        timers.delete(t);
+        if (this._dead) return;
+        if (visivel) fn(); else pendentes.add(fn);
+      }, ms);
+      timers.add(t);
+    };
+    limpar.push(() => timers.forEach(clearTimeout));
+
+    // 1. Separar o nome em letras perde o kerning da fonte: mede cada par e devolve como margem.
+    const kern = () => {
+      hp.querySelectorAll('.hp-base .hp-n1, .hp-base .hp-n2').forEach((linha) => {
+        const letras = [...linha.querySelectorAll('.hp-m')];
+        const txt = letras.map((m) => m.textContent).join('');
+        const ctx = document.createElement('canvas').getContext('2d');
+        if (!ctx) return;
+        const cs = getComputedStyle(linha);
+        ctx.font = cs.fontStyle + ' ' + cs.fontWeight + ' 100px ' + cs.fontFamily;
+        const w = (s) => ctx.measureText(s).width;
+        letras.forEach((m, i) => {
+          const prox = txt[i + 1];
+          const k = prox ? (w(txt[i] + prox) - w(txt[i]) - w(prox)) / 100 : 0;
+          m.style.marginRight = k ? k + 'em' : '';
+        });
+      });
+    };
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => !this._dead && kern());
+
+    // 2. Duotone do retrato na luz: brilho da foto mapeado de noite até névoa, cores lidas dos tokens.
+    const rgb = (nome) => {
+      const c = document.createElement('canvas'); c.width = c.height = 1;
+      const x = c.getContext('2d'); const p = document.createElement('i');
+      p.style.color = 'var(' + nome + ')'; hp.appendChild(p);
+      x.fillStyle = getComputedStyle(p).color; p.remove();
+      x.fillRect(0, 0, 1, 1);
+      const d = x.getImageData(0, 0, 1, 1).data;
+      return [d[0] / 255, d[1] / 255, d[2] / 255];
+    };
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('width', '0'); svg.setAttribute('height', '0'); svg.setAttribute('aria-hidden', 'true');
+    svg.style.position = 'absolute';
+    const filtro = document.createElementNS(ns, 'filter');
+    filtro.setAttribute('id', 'hp-duotone'); filtro.setAttribute('color-interpolation-filters', 'sRGB');
+    const matriz = document.createElementNS(ns, 'feColorMatrix');
+    matriz.setAttribute('type', 'matrix');
+    matriz.setAttribute('values', '0.2126 0.7152 0.0722 0 0 0.2126 0.7152 0.0722 0 0 0.2126 0.7152 0.0722 0 0 0 0 0 1 0');
+    const transf = document.createElementNS(ns, 'feComponentTransfer');
+    const paleta = ['--ink-0', '--brand-deep', '--brand', '--lavender', '--mist'].map(rgb);
+    ['R', 'G', 'B'].forEach((canal, i) => {
+      const f = document.createElementNS(ns, 'feFunc' + canal);
+      f.setAttribute('type', 'table');
+      f.setAttribute('tableValues', paleta.map((c) => c[i].toFixed(3)).join(' '));
+      transf.appendChild(f);
+    });
+    filtro.appendChild(matriz); filtro.appendChild(transf); svg.appendChild(filtro);
+    hp.appendChild(svg);
+    limpar.push(() => svg.remove());
+
+    // 3. Profundidade e luz: as camadas se afastam devagar e um círculo de luz acompanha o cursor.
+    const alvo = { px: 0, py: 0, lx: 0, ly: 0, lr: 0 };
+    const atual = { px: 0, py: 0, lx: 0, ly: 0, lr: 0 };
+    let raf = 0, luzPronta = false;
+    const RAIO = 150;
+    agendar(() => { luzPronta = true; }, 2000);
+    const passo = () => {
+      raf = 0;
+      if (this._dead) return;
+      atual.px += (alvo.px - atual.px) * 0.07;
+      atual.py += (alvo.py - atual.py) * 0.07;
+      atual.lx += (alvo.lx - atual.lx) * 0.28;
+      atual.ly += (alvo.ly - atual.ly) * 0.28;
+      atual.lr += (alvo.lr - atual.lr) * 0.16;
+      const s = hp.style;
+      s.setProperty('--px', atual.px.toFixed(4));
+      s.setProperty('--py', atual.py.toFixed(4));
+      s.setProperty('--lx', atual.lx.toFixed(1) + 'px');
+      s.setProperty('--ly', atual.ly.toFixed(1) + 'px');
+      s.setProperty('--lr', atual.lr.toFixed(1) + 'px');
+      hp.toggleAttribute('data-luz', atual.lr > 0.6);
+      const parado = Math.abs(alvo.px - atual.px) < 0.001 && Math.abs(alvo.py - atual.py) < 0.001 &&
+        Math.abs(alvo.lr - atual.lr) < 0.3 && Math.abs(alvo.lx - atual.lx) < 0.3 && Math.abs(alvo.ly - atual.ly) < 0.3;
+      if (!parado) raf = requestAnimationFrame(passo);
+    };
+    const mover = () => { if (!raf) raf = requestAnimationFrame(passo); };
+    const onMove = (e) => {
+      if (reduce || !fino.matches || !comp.matches) return;
+      alvo.px = (e.clientX / window.innerWidth) * 2 - 1;
+      alvo.py = (e.clientY / window.innerHeight) * 2 - 1;
+      const b = hp.getBoundingClientRect();
+      const x = e.clientX - b.left, y = e.clientY - b.top;
+      const sobreCartao = e.target.closest && e.target.closest('.hp-intro, .hp-projetos, .hp-carta');
+      if (luzPronta && !sobreCartao) {
+        if (atual.lr < 1) { atual.lx = x; atual.ly = y; }
+        alvo.lr = RAIO;
+      } else alvo.lr = 0;
+      alvo.lx = x; alvo.ly = y;
+      mover();
+    };
+    const onLeave = () => { alvo.px = 0; alvo.py = 0; alvo.lr = 0; mover(); };
+    hp.addEventListener('pointermove', onMove, { passive: true });
+    hp.addEventListener('pointerleave', onLeave);
+    limpar.push(() => {
+      cancelAnimationFrame(raf);
+      hp.removeEventListener('pointermove', onMove);
+      hp.removeEventListener('pointerleave', onLeave);
+    });
+
+    // 4. Capas dos projetos: uma sai pela esquerda enquanto a próxima entra; pausa com o mouse em cima.
+    const card = hp.querySelector('[data-hero-projetos]');
+    if (card) {
+      const capas = [...card.querySelectorAll('[data-nome]')];
+      const nome = card.querySelector('[data-proj-nome]');
+      const tipo = card.querySelector('[data-proj-tipo]');
+      let i = 0, pausado = false, esperando = false;
+      const mostrar = (n) => {
+        const antes = capas[i];
+        i = (n + capas.length) % capas.length;
+        const agora = capas[i];
+        capas.forEach((c) => { if (c !== antes && c !== agora) c.removeAttribute('data-estado'); });
+        if (antes && antes !== agora) antes.setAttribute('data-estado', 'saindo');
+        agora.setAttribute('data-estado', 'ativo');
+        card.setAttribute('data-trocando', '');
+        agendar(() => {
+          nome.textContent = agora.getAttribute('data-nome');
+          tipo.textContent = agora.getAttribute('data-tipo');
+          card.removeAttribute('data-trocando');
+        }, 350);
+      };
+      const ciclo = () => {
+        esperando = false;
+        if (pausado) return;
+        mostrar(i + 1);
+        esperando = true;
+        agendar(ciclo, 3400);
+      };
+      const cardOculto = getComputedStyle(card).display === 'none';
+      if (!reduce && !cardOculto && capas.length > 1) { esperando = true; agendar(ciclo, 3600); }
+      const pausa = () => { pausado = true; };
+      const volta = () => {
+        pausado = false;
+        if (!reduce && !esperando) { esperando = true; agendar(ciclo, 2400); }
+      };
+      const inclina = (e) => {
+        if (reduce || !fino.matches) return;
+        const b = card.querySelector('.hp-proj-moldura').getBoundingClientRect();
+        const nx = ((e.clientX - b.left) / b.width) * 2 - 1;
+        const ny = ((e.clientY - b.top) / b.height) * 2 - 1;
+        card.style.setProperty('--ry', (nx * 12).toFixed(2) + 'deg');
+        card.style.setProperty('--rx', (ny * -6).toFixed(2) + 'deg');
+      };
+      const solta = () => { card.style.removeProperty('--ry'); card.style.removeProperty('--rx'); volta(); };
+      card.addEventListener('pointerenter', pausa);
+      card.addEventListener('pointermove', inclina, { passive: true });
+      card.addEventListener('pointerleave', solta);
+      card.addEventListener('focusin', pausa);
+      card.addEventListener('focusout', volta);
+      limpar.push(() => {
+        card.removeEventListener('pointerenter', pausa);
+        card.removeEventListener('pointermove', inclina);
+        card.removeEventListener('pointerleave', solta);
+        card.removeEventListener('focusin', pausa);
+        card.removeEventListener('focusout', volta);
+      });
+    }
+
+    // 5. Recado do seu site: digita cada frase, o carimbo aparece, é pressionado e vira um site publicado.
+    const carta = hp.querySelector('[data-hero-carta]');
+    if (carta) {
+      const frases = [...carta.querySelectorAll('[data-carta-lista] li')].map((li) => li.textContent.trim()).filter(Boolean);
+      const texto = carta.querySelector('[data-carta-texto]');
+      const meta = carta.querySelector('[data-carta-meta]');
+      const data = carta.querySelector('[data-carta-data]');
+      const dois = (n) => String(n).padStart(2, '0');
+      const hoje = () => {
+        const partes = new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'short', timeZone: 'America/Manaus' }).formatToParts(new Date());
+        const dia = (partes.find((p) => p.type === 'day') || {}).value || '';
+        const mes = ((partes.find((p) => p.type === 'month') || {}).value || '').replace('.', '');
+        return dia + ' ' + mes;
+      };
+      let n = 0, k = 0;
+      const etapa = (e) => carta.setAttribute('data-etapa', e);
+      const escrever = () => {
+        const f = frases[n] || '';
+        if (k < f.length) {
+          k++;
+          texto.textContent = f.slice(0, k);
+          const ant = f[k - 1];
+          agendar(escrever, 62 + (ant === ',' || ant === '.' ? 340 : 0));
+          return;
+        }
+        agendar(() => { etapa('pronto'); agendar(() => { etapa('carimbando'); agendar(publicar, 800); }, 1300); }, 300);
+      };
+      const publicar = () => {
+        if (data) data.textContent = 'Site publicado · ' + hoje();
+        etapa('no-ar');
+        agendar(() => {
+          n = (n + 1) % frases.length; k = 0;
+          texto.textContent = '';
+          if (meta) meta.textContent = 'Recado ' + dois(n + 1) + ' / ' + dois(frases.length);
+          etapa('digitando');
+          agendar(escrever, 700);
+        }, 4200);
+      };
+      if (meta) meta.textContent = 'Recado 01 / ' + dois(frases.length);
+      const escondido = getComputedStyle(carta).display === 'none';
+      if (reduce || escondido || !frases.length) { texto.textContent = frases[0] || ''; etapa('pronto'); }
+      else agendar(escrever, 1800);
+    }
+
+    // Fora da tela ou com a aba escondida, tudo espera e continua de onde parou.
+    const atualizar = (dentro) => {
+      visivel = dentro && !document.hidden;
+      if (visivel && pendentes.size) { const fila = [...pendentes]; pendentes.clear(); fila.forEach((fn) => fn()); }
+    };
+    let naTela = true;
+    const onVis = () => atualizar(naTela);
+    document.addEventListener('visibilitychange', onVis);
+    limpar.push(() => document.removeEventListener('visibilitychange', onVis));
+    if (window.IntersectionObserver) {
+      const io = new IntersectionObserver(([entrada]) => { naTela = entrada.isIntersecting; atualizar(naTela); });
+      io.observe(hp);
+      limpar.push(() => io.disconnect());
+    }
+
+    this._heroCleanup = () => limpar.forEach((fn) => fn());
+  }
+
   setupNav() {
     const nav = this.nav.current;
     if (!nav) return;
@@ -874,8 +1378,9 @@ class Component extends DCLogic {
   setupCarousel() {
     const frame = this.carousel.current;
     if (!frame) return;
-    const cards = [...frame.children];
-    const total = cards.length;
+    const todos = [...frame.children];
+    let cards = todos;
+    let total = cards.length;
     if (!total) return;
     const section = frame.closest('section');
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -889,26 +1394,34 @@ class Component extends DCLogic {
     const aviso = section && section.querySelector('[data-car-aviso]');
     const btns = section ? [...section.querySelectorAll('[data-car]')] : [];
 
-    cards.forEach((c, i) => {
+    const controles = section && section.querySelector('.car-controles');
+    const abas = section ? [...section.querySelectorAll('[data-filtro]')] : [];
+    todos.forEach((c) => {
       c.draggable = false;
       c.querySelectorAll('img').forEach((img) => { img.draggable = false; });
       c.setAttribute('aria-roledescription', 'slide');
-      c.setAttribute('aria-label', (i + 1) + ' de ' + total);
     });
 
     const indice = (p) => ((Math.round(p) % total) + total) % total;
 
-    const pontos = dotsBox ? cards.map((c, i) => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'car-ponto';
-      b.setAttribute('role', 'tab');
-      b.setAttribute('aria-label', 'Ir para o projeto ' + (i + 1));
-      b.innerHTML = '<span></span>';
-      b.addEventListener('click', () => irPara(i));
-      dotsBox.appendChild(b);
-      return b;
-    }) : [];
+    let pontos = [];
+    const montarPontos = () => {
+      if (!dotsBox) return;
+      dotsBox.textContent = '';
+      pontos = cards.map((c, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'car-ponto';
+        b.setAttribute('role', 'tab');
+        b.setAttribute('aria-label', 'Ir para o projeto ' + (i + 1));
+        b.innerHTML = '<span></span>';
+        b.addEventListener('click', () => irPara(i));
+        dotsBox.appendChild(b);
+        return b;
+      });
+      cards.forEach((c, i) => c.setAttribute('aria-label', (i + 1) + ' de ' + total));
+      if (controles) controles.toggleAttribute('data-sozinho', total < 2);
+    };
 
     const pintar = () => {
       if (!largura) return;
@@ -920,7 +1433,7 @@ class Component extends DCLogic {
         const dist = Math.abs(off);
         const el = cards[i];
         // No meio giro o cartão atravessa o anel, então precisa estar invisível antes.
-        const borda = Math.min(1, Math.max(0, total / 2 - dist));
+        const borda = total < 3 ? 1 : Math.min(1, Math.max(0, total / 2 - dist));
         if (borda < 0.02) { el.style.visibility = 'hidden'; continue; }
         const rampa = Math.pow(dist, CURVA);
         const giro = Math.min(GIRO * rampa, 82) * Math.sign(off);
@@ -964,8 +1477,8 @@ class Component extends DCLogic {
     const passo = (n) => mover(Math.round(alvo) + n);
 
     const medir = () => {
-      largura = cards[0].offsetWidth;
-      const maior = cards.reduce((h, c) => Math.max(h, c.offsetHeight), 0);
+      largura = todos[0].offsetWidth;
+      const maior = todos.reduce((h, c) => Math.max(h, c.offsetHeight), 0);
       frame.style.height = (maior + 24 + 48) + 'px';
       pintar();
     };
@@ -1018,6 +1531,21 @@ class Component extends DCLogic {
     };
     const onBtn = (e) => passo(Number(e.currentTarget.getAttribute('data-car')));
 
+    // Abas: mostra só os projetos da categoria e recomeça do primeiro.
+    const filtrar = (cat) => {
+      if (raf) { cancelAnimationFrame(raf); raf = 0; }
+      cards = todos.filter((c) => cat === 'todos' || (c.getAttribute('data-cat') || '').split(' ').includes(cat));
+      todos.forEach((c) => { if (!cards.includes(c)) { c.style.visibility = 'hidden'; c.removeAttribute('data-ativo'); c.tabIndex = -1; c.setAttribute('aria-hidden', 'true'); } });
+      total = cards.length;
+      pos = 0; alvo = 0; atual = -1;
+      montarPontos();
+      pintar();
+      abas.forEach((a) => a.setAttribute('aria-selected', String(a.getAttribute('data-filtro') === cat)));
+    };
+    const onAba = (e) => filtrar(e.currentTarget.getAttribute('data-filtro'));
+    abas.forEach((a) => a.addEventListener('click', onAba));
+    montarPontos();
+
     frame.addEventListener('pointerdown', onDown);
     frame.addEventListener('pointermove', onMove);
     frame.addEventListener('pointerup', onUp);
@@ -1041,6 +1569,7 @@ class Component extends DCLogic {
       frame.removeEventListener('click', onClick, true);
       frame.removeEventListener('keydown', onKey);
       btns.forEach((b) => b.removeEventListener('click', onBtn));
+      abas.forEach((a) => a.removeEventListener('click', onAba));
       if (ro) ro.disconnect(); else window.removeEventListener('resize', medir);
     };
   }
@@ -1128,6 +1657,7 @@ class Component extends DCLogic {
       nav.removeEventListener('mouseleave', this._onNavLeave);
     }
     if (this._carCleanup) this._carCleanup();
+    if (this._heroCleanup) this._heroCleanup();
     (this._stops || []).forEach((stop) => stop());
     window.removeEventListener('scroll', this._onScroll);
   }
@@ -1159,6 +1689,7 @@ class Component extends DCLogic {
       footerMarkRef: this.footerMark,
       footerCanvasRef: this.footerCanvas,
       carouselRef: this.carousel,
+      heroStageRef: this.heroStage,
       canvasRef: this.canvas,
       progressRef: this.progress
     };

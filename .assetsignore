@@ -17,6 +17,8 @@ node_modules
 uploads
 assets/Captura de tela*
 assets/RF4_*
+# Capturas brutas do portfólio (as versões otimizadas ficam em assets/projects)
+portfolio
 
 # Notas internas do design system
 _ds/**/readme.md
@@ -26,3 +28,6 @@ _ds/**/_ds_manifest.json
 # Arquivos de trabalho do design system
 atualização
 *.zip
+
+# Prévias que o app do Claude salva na pasta
+Claude outputs
