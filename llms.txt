@@ -12,7 +12,7 @@ Site: https://anavitoriaweb.com.br/
 
 ## Para quem é
 
-Pequenos negócios e profissionais que precisam de uma página clara para apresentar o serviço e receber contatos, principalmente pelo WhatsApp. Exemplos de áreas já atendidas: estética, educação e barbearia.
+Pequenos negócios e profissionais que precisam de uma página clara para apresentar o serviço e receber contatos, principalmente pelo WhatsApp. Exemplos de áreas: estética, educação, idiomas, pet shop, advocacia, gelateria e barbearia.
 
 ## Como ela trabalha
 
@@ -25,9 +25,13 @@ Cada seção é testada no celular antes do computador. Depois da entrega, ela a
 
 ## Principais projetos
 
+- [CETAP](https://anavitoriaweb.com.br/projetos/cetap/): identidade visual e site para um centro educacional em Tapauá e Manaus. Site: https://cetapcursos.com.br/
+- [Espanica](https://anavitoriaweb.com.br/projetos/espanica/): identidade visual e posts para o Instagram de uma escola de espanhol.
+- [Casa Pipo](https://anavitoriaweb.com.br/projetos/casa-pipo/): identidade visual e site para um pet shop.
+- [Lívia Coranel](https://anavitoriaweb.com.br/projetos/coranel/): monograma, identidade visual e site para advocacia previdenciária.
 - [Laís Consuelo Biomed](https://laisconsuelobiomed.com.br/): página suave e acolhedora para apresentar atendimentos de biomedicina estética, em Manaus.
-- [Polo educacional CETAP](https://cetapcursos.com.br/): site institucional para apresentar os cursos do polo, em Tapauá e Manaus.
-- [Nobre Navalha](https://nobre-navalha-barbearia.vercel.app/): barbearia por assinatura em Curitiba, com planos claros e o WhatsApp à mão.
+- [Nobre Navalha](https://nobre-navalha-barbearia.vercel.app/): barbearia por assinatura, com planos claros e o WhatsApp à mão.
+- [Mimo Gelato](https://anavitoriasouzab.github.io/mimo-gelato/): site doce e colorido para uma gelateria.
 - [Roberto Vilas](https://salaorobertovilas.com.br/): salão e barbearia em Manaus, com pedido de orçamento pelo WhatsApp.
 
 ## Dúvidas frequentes
