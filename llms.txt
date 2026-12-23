@@ -6,9 +6,12 @@ Site: https://anavitoriaweb.com.br/
 
 ## O que ela faz
 
-- Uma página para o seu negócio: apresenta o serviço com clareza e deixa óbvio o próximo passo do cliente, como chamar no WhatsApp.
-- Conteúdo organizado: organiza fotos e informações para que quem chega entenda o que o negócio faz e por que escolher ele.
-- Endereço próprio e tudo funcionando: cuida do domínio e da hospedagem e entrega a página funcionando no celular e no computador.
+- Sites e landing pages: uma página clara, que apresenta o serviço e leva o cliente até o WhatsApp.
+- Identidade visual: logo, cores e letras que dão unidade e personalidade à marca.
+- Packs de artes para redes sociais: posts, carrosséis e artes com o mesmo visual da marca.
+- Design de telas (UI/UX): telas organizadas, fáceis de entender e de usar.
+
+Nos sites, ela organiza fotos e textos e testa no celular e no computador. Na landing page, também cuida do domínio e da hospedagem.
 
 ## Para quem é
 
@@ -42,10 +45,6 @@ Cada seção é testada no celular antes do computador. Depois da entrega, ela a
 - Preciso ter domínio e hospedagem? Não. Na landing page, ela cuida do domínio e da hospedagem. Em sites maiores, isso é combinado na conversa.
 - Como funciona o pagamento? Pix ou cartão, que pode ser parcelado. No Pix, 50% para começar e 50% na entrega.
 - E se precisar mudar algo depois? Ela acompanha a página por 7 dias após a entrega. Depois, há acompanhamento mensal ou ajustes avulsos, com valor combinado.
-
-## Serviços
-
-Sites e landing pages, design de interfaces (UI/UX), design para redes sociais e identidade visual para projetos digitais.
 
 ## Contato
 
