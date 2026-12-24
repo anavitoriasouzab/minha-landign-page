@@ -11,6 +11,7 @@
 wrangler.jsonc
 worker
 CLAUDE.md
+/README.md
 node_modules
 
 # Imagens de referência e capturas que a página não usa
