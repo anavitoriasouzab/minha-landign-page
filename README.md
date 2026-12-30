@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://anavitoriaweb.com.br"><img src="assets/og/compartilhar-v2.jpg" width="100%" alt="Sites que transmitem confiança antes da primeira palavra"></a>
+  <a href="https://anavitoriaweb.com.br"><img src="assets/og/compartilhar-v3.jpg" width="100%" alt="Marcas, sites e artes, por Ana Vitória, designer em Manaus"></a>
 </p>
 
 # anavitoriaweb.com.br
@@ -27,8 +27,9 @@ npx wrangler dev
 ## Estrutura
 
 ```text
-index.html         página inicial
-projetos/          estudos de caso
+index.html         página inicial (home.css e home.js)
+base.css, base.js  o que é comum a todas as páginas
+projetos/          estudos de caso (case.css e case.js)
 assets/            marca, fotos e imagens dos projetos
 _ds/               tokens do design system
 site-colors.css    papéis de cor do site

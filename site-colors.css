@@ -23,7 +23,9 @@
   --tx-soft:color-mix(in srgb,var(--color-base) 72%,var(--color-ink));
   --tx-muted:color-mix(in srgb,var(--color-base) 64%,var(--color-ink));
 
-  /* cor própria do projeto CETAP no portfólio (identidade do cliente, não da marca) */
-  --proj-cetap:#A8475E;
-  --proj-cetap-soft:color-mix(in srgb,var(--proj-cetap) 70%,#fff);
+  /* cores próprias de cada projeto no portfólio (identidade dos clientes, não da marca) */
+  --proj-cetap:#1E3B2D;
+  --proj-pipo:#FFCB3F;
+  --proj-coranel:#000000;
+  --proj-espanica:#16245D;
 }

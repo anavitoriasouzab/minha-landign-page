@@ -1,0 +1,151 @@
+/* Comum a todas as páginas: base, títulos, fundo, vidro, botões, menu, convite final e rodapé.
+   Preto, branco e um violeta. O amarelo é só o ponto da logo. Cores só pelos papéis de site-colors.css.
+   O CSS define o estado final; "mov" no <html> liga o movimento. */
+@view-transition{navigation:auto}
+::view-transition-group(*){animation-duration:380ms;animation-timing-function:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box}
+html{--g:max(clamp(20px,3.6vw,60px),env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));overflow-x:clip;-webkit-text-size-adjust:100%;scroll-padding-top:90px}
+body{margin:0;background:var(--ink-0);color:var(--mist);font-family:var(--font-body);font-size:18px;font-weight:500;line-height:1.5;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--brand);color:var(--mist)}
+a{color:inherit;text-decoration:none}
+a,button,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+[hidden]{display:none!important}
+img,svg{display:block;max-width:100%}
+img{height:auto}
+h1,h2,h3,p,ul,figure{margin:0;padding:0}
+ul{list-style:none}
+:where(a,button):focus-visible{outline:3px solid var(--highlight);outline-offset:4px;border-radius:12px}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.g{padding-inline:var(--g)}
+/* Letra aumentada no aparelho: o texto comum cresce junto, mas o título gigante já ocupa a largura da tela e não pode crescer, senão quebra.
+   base.js mede a régua e guarda em --letra quanto a letra cresceu. Tamanho de título sempre em --t. */
+.regua{position:absolute;left:0;top:0;width:0;height:0;overflow:hidden;visibility:hidden;pointer-events:none}
+.regua span{display:inline-block;white-space:nowrap;font-size:100px;font-weight:800;line-height:1;letter-spacing:0}
+.tit{--t:clamp(3.2rem,9.4vw,10rem);font-weight:800;font-size:calc(var(--t)/var(--letra,1));line-height:.92;letter-spacing:-.05em;text-wrap:balance}
+/* Na Manrope, r e t quase não têm espaço entre si: apertando o título, uma letra encosta na outra */
+.folga{letter-spacing:0}
+.pt{display:inline-block;width:.19em;height:.19em;margin-left:.05em;border-radius:50%;background:var(--highlight)}
+.mar{position:fixed;inset:0;z-index:-1;width:100%;height:100vh;height:100lvh;pointer-events:none;transition:opacity 500ms ease}
+.mar.longe{opacity:.36}
+.claro{position:relative;isolation:isolate;background:var(--mist);color:var(--color-ink)}
+.claro::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle,var(--lavender) 2.4px,transparent 3px) 0 0/13px 13px;opacity:.5;-webkit-mask:radial-gradient(60% 70% at 100% 100%,#000,transparent),radial-gradient(45% 55% at 0 0,#000,transparent);mask:radial-gradient(60% 70% at 100% 100%,#000,transparent),radial-gradient(45% 55% at 0 0,#000,transparent)}
+.mov .tit .pt{transform:scale(0);transition:transform 420ms cubic-bezier(.16,1,.3,1) 80ms}
+.mov .tit.on .pt{transform:none}
+
+/* Vidro: só no que flutua por cima da página (menu e botões redondos) */
+.vidro{background:color-mix(in srgb,var(--color-ink) 68%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.7);backdrop-filter:blur(16px) saturate(1.7);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--lavender) 20%,transparent),inset 0 1px 0 color-mix(in srgb,var(--mist) 22%,transparent)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.vidro{background:var(--color-ink)}}
+
+/* Botões: três tamanhos (52 no menu, 58 no geral, 72 no convite). No hover, o ponto da logo cresce e preenche o botão */
+.btn{--b:58px;--z:38;--seta:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 16' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 8h13M9.500 2.500 15 8l-5.500 5.500'/%3E%3C/svg%3E");position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;gap:12px;min-height:var(--b);padding:0 28px 0 24px;border-radius:999px;background:var(--brand);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--mist) 26%,transparent);color:var(--mist);font-weight:700;font-size:17px;line-height:1.2;letter-spacing:-.015em;white-space:nowrap;transition:color 200ms ease,transform 260ms cubic-bezier(.16,1,.3,1)}
+.btn::before{content:"";z-index:-1;flex:none;width:9px;height:9px;border-radius:50%;background:var(--highlight);transition:transform 420ms cubic-bezier(.4,0,.15,1)}
+.btn::after{content:"";position:absolute;left:20px;top:calc(50% - 8px);width:17px;height:16px;background:currentColor;-webkit-mask:var(--seta) center/contain no-repeat;mask:var(--seta) center/contain no-repeat;opacity:0;transform:translateX(-12px);transition:opacity 160ms ease,transform 320ms cubic-bezier(.16,1,.3,1)}
+.btn.bra{background:var(--mist);color:var(--color-ink)}
+.btn.bra::before{background:var(--brand)}
+.btn.ico::before{position:absolute;left:32px;top:calc(50% - 5px);width:10px;height:10px;transform:scale(0)}
+.btn.ico::after{display:none}
+.btn:active{transform:scale(.97)}
+.red{display:grid;place-items:center;flex:none;width:52px;height:52px;border-radius:50%;color:var(--mist);transition:background 260ms ease,transform 420ms cubic-bezier(.16,1,.3,1)}
+.red svg{width:22px;height:22px;transition:transform 420ms cubic-bezier(.16,1,.3,1)}
+.red:active{transform:scale(.94)}
+@media (hover:hover){
+  .btn:hover,.cart:hover .btn{color:var(--color-ink)}
+  .btn.bra:hover,.cart:hover .btn.bra{color:var(--mist)}
+  .btn:hover::before,.cart:hover .btn::before{transform:scale(var(--z))}
+  .btn:hover::after,.cart:hover .btn::after{opacity:1;transform:none;transition-delay:90ms}
+  .red:hover{background:var(--brand)}
+  .red:hover svg{transform:scale(1.14)}
+  .sobe:hover svg{transform:translateY(-3px)}
+}
+.btn:focus-visible{color:var(--color-ink)}.btn.bra:focus-visible{color:var(--mist)}.btn:focus-visible::before{transform:scale(var(--z))}.btn:focus-visible::after{opacity:1;transform:none}
+.pula{position:absolute;left:16px;top:-90px;z-index:60}
+.pula:focus{top:12px}
+
+/* Topo */
+.topo{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;padding-block:max(16px,env(safe-area-inset-top,0px)) 16px;pointer-events:none;transition:transform 320ms cubic-bezier(.16,1,.3,1)}
+.topo>*{pointer-events:auto}
+.topo>.red svg{width:27px;height:22px}
+.topo nav{position:relative;display:flex;gap:8px}
+.topo .btn{--b:52px;padding:0 22px 0 19px;font-size:16px}
+.topo .btn::after{left:15px}
+.topo .vidro{transition:background 320ms ease,color 320ms ease,transform 420ms cubic-bezier(.16,1,.3,1)}
+.topo>.red path{fill:var(--logo,var(--lavender))!important;transition:fill 320ms ease}
+.topo.dia .vidro{--logo:var(--color-ink);background:color-mix(in srgb,var(--mist) 58%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--color-ink) 9%,transparent),0 14px 34px -18px color-mix(in srgb,var(--brand) 55%,transparent);color:var(--color-ink)}
+.topo.dia .ab::before{background:color-mix(in srgb,var(--brand) 15%,transparent)}
+.topo.dia .gaveta>div{background:color-mix(in srgb,var(--mist) 88%,transparent)}
+@media (hover:hover){.topo.dia .red:hover{background:var(--color-neutral)}}
+.topo .btn{transition:background 260ms ease,color 200ms ease,transform 260ms cubic-bezier(.16,1,.3,1)}
+.topo.roxo .btn{background:var(--mist);color:var(--color-ink)}
+.topo.roxo .btn::before{background:var(--brand)}
+@media (hover:hover){.topo.roxo .btn:hover{color:var(--mist)}}
+.ab{--v:0;position:relative;display:flex;padding:5px;border-radius:999px}
+.ab::before{content:"";position:absolute;left:0;top:5px;width:var(--w,60px);height:42px;border-radius:999px;background:color-mix(in srgb,var(--lavender) 26%,transparent);opacity:var(--v);transform:translateX(var(--x,5px));transition:transform 320ms cubic-bezier(.16,1,.3,1),width 320ms cubic-bezier(.16,1,.3,1),opacity 200ms ease}
+.ab a{position:relative;display:inline-flex;align-items:center;min-height:42px;padding:0 17px;border-radius:999px;font-size:16px;font-weight:600;letter-spacing:-.015em}
+.gaveta{display:none}
+.gaveta summary{position:relative;list-style:none;cursor:pointer}
+.gaveta summary::-webkit-details-marker{display:none}
+.gaveta summary i{grid-area:1/1;width:20px;height:2.5px;border-radius:9px;background:currentColor;transform:translateY(-3.5px);transition:transform 420ms cubic-bezier(.16,1,.3,1)}
+.gaveta summary i+i{transform:translateY(3.5px)}
+.gaveta[open] summary i{transform:rotate(45deg)}
+.gaveta[open] summary i+i{transform:rotate(-45deg)}
+.gaveta>div{position:absolute;right:0;top:calc(100% + 10px);display:grid;width:calc(100vw - 2*var(--g));max-width:420px;padding:10px;border-radius:30px;background:color-mix(in srgb,var(--color-ink) 86%,transparent)}
+.gaveta>div>a{display:flex;align-items:center;min-height:62px;padding:0 20px;border-radius:21px;font-size:1.75rem;font-weight:800;letter-spacing:-.05em}
+.gaveta>div>a:active,.gaveta>div>a[aria-current]{background:color-mix(in srgb,var(--lavender) 20%,transparent)}
+.gaveta>div>div{display:flex;gap:8px;padding:12px 10px 8px}
+.gaveta>div .red{background:var(--brand)}
+.mov .gaveta[open]>div{transform-origin:100% 0;animation:abre 280ms cubic-bezier(.16,1,.3,1)}
+@keyframes abre{from{opacity:0;transform:translateY(-12px) scale(.95)}}
+
+/* Contato: ela apoiada no campo, ouvindo. A pessoa escreve (ou escolhe) e a mensagem já vai pronta para o WhatsApp.
+   .recado não pode virar contexto de empilhamento (transform, z-index, opacity), senão a foto passa para a frente do cartão */
+.fim{position:relative;isolation:isolate;overflow:clip;background:var(--brand)}
+.fim::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle,var(--lavender) 2px,transparent 2.6px) 0 0/13px 13px;opacity:.3;-webkit-mask:radial-gradient(70% 60% at 100% 0,#000,transparent);mask:radial-gradient(70% 60% at 100% 0,#000,transparent)}
+.fim>.g{padding-block:clamp(110px,17svh,190px) clamp(48px,8svh,96px)}
+.fim .tit{--t:min(calc((100vw - 2*var(--g))/8.2),25svh);margin-left:-.055em}
+.fim .tit>span{display:block;white-space:nowrap}
+.recado{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(14px,2.2svh,24px) 20px;align-items:center;margin-top:clamp(26px,4.6svh,52px);padding:clamp(22px,2.2vw,34px);border-radius:clamp(28px,3vw,46px);background:var(--mist);color:var(--color-ink);box-shadow:0 44px 70px -44px color-mix(in srgb,var(--color-ink) 90%,transparent)}
+.recado:has(textarea:focus){outline:4px solid var(--highlight)}
+.ouve{position:absolute;z-index:-1;right:clamp(0px,2.6vw,54px);bottom:calc(100% - 16px);width:min(33vw,55svh);max-width:none;transform-origin:16% 100%;transition:transform 520ms cubic-bezier(.16,1,.3,1)}
+.mov .recado:not(.on) .ouve{transform:translateY(72%)}
+.recado:has(textarea:focus) .ouve{transform:translateY(-2%) rotate(-1.4deg)}
+.recado textarea{grid-column:1/-1;display:block;width:100%;min-height:2.6em;max-height:44svh;margin:0;padding:0 4px;border:0;outline:0;resize:none;background:none;color:inherit;font-family:inherit;font-size:clamp(1.25rem,2.1vw,2rem);font-weight:600;line-height:1.3;letter-spacing:-.03em}
+.recado textarea::placeholder{color:color-mix(in srgb,var(--color-ink) 58%,transparent);opacity:1}
+.recado .btn{--b:66px;--z:52;grid-column:2;justify-self:end;padding:0 36px 0 30px;font-size:19px}
+.recado .btn::after{left:27px}
+.recado .btn::before{width:11px;height:11px}
+.fim .nota{margin-top:clamp(18px,2.6svh,28px);color:color-mix(in srgb,var(--mist) 86%,var(--brand));font-weight:600;letter-spacing:-.02em}
+/* Escolhas: o ponto da logo cresce e preenche a opção */
+.opcs{display:flex;gap:8px}
+.opc{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 24px 0 20px;border:0;border-radius:999px;background:var(--color-neutral);color:var(--color-ink);font-family:inherit;font-size:18px;font-weight:700;line-height:1.2;letter-spacing:-.02em;white-space:nowrap;cursor:pointer;transition:transform 260ms cubic-bezier(.16,1,.3,1)}
+.opc::before{content:"";z-index:-1;flex:none;width:9px;height:9px;border-radius:50%;background:color-mix(in srgb,var(--brand) 34%,transparent);transition:transform 380ms cubic-bezier(.4,0,.15,1),background 180ms ease}
+.opc.vez::before,.opc[aria-pressed=true]::before{background:var(--highlight)}
+.opc[aria-pressed=true]::before{transform:scale(46)}
+.opc:active{transform:scale(.97)}
+
+/* Rodapé */
+.rodape{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:24px max(36px,env(safe-area-inset-bottom,0px));color:var(--tx-soft);font-size:16px}
+.rodape div{display:flex;gap:8px}
+
+@media (max-width:760px){
+  .topo{padding-block:max(14px,env(safe-area-inset-top,0px)) 14px}
+  .topo .ab{display:none}
+  .gaveta{display:block}
+  .topo.some{transform:translateY(-112%)}
+  .topo .btn{gap:10px;padding:0 19px 0 16px;font-size:min(16px,calc((100vw - 2*var(--g) - 178px)/5.95/var(--letra,1)))}
+}
+@media (max-width:640px){
+  .fim>.g{padding-block:clamp(84px,12svh,120px) 40px}
+  .fim .tit{--t:calc((100vw - 2*var(--g))/4.56)}
+  .fim .tit>span>span{display:block}
+  .recado{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:22px;padding:20px 14px 14px;border-radius:30px}
+  .ouve{right:4px;bottom:calc(100% - 12px);width:44vw}
+  .recado textarea{padding:0 8px;font-size:1.25rem}
+  .opcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .opc{min-height:52px;padding:0 6px;gap:8px;font-size:min(17px,calc(((100vw - 2*var(--g) - 44px)/3 - 31px)/2.87/var(--letra,1)))}
+  .recado .btn{--b:62px;grid-column:1;justify-self:stretch;justify-content:center;padding:0 16px;font-size:min(18px,calc((100vw - 2*var(--g) - 86px)/10.24/var(--letra,1)))}
+  .fim .nota{text-align:center;text-wrap:balance}
+}
+@media (prefers-reduced-motion:reduce){
+  @view-transition{navigation:none}
+  *{transition:none!important}
+}

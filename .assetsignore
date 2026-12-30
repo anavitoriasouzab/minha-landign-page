@@ -11,6 +11,8 @@
 wrangler.jsonc
 worker
 CLAUDE.md
+PRODUCT.md
+DESIGN.md
 /README.md
 node_modules
 
