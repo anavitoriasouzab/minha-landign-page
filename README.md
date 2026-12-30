@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://anavitoriaweb.com.br"><img src="assets/og/compartilhar-v3.jpg" width="100%" alt="Marcas, sites e artes, por Ana Vitória, designer em Manaus"></a>
+  <a href="https://anavitoriaweb.com.br"><img src="assets/og/compartilhar-v4.jpg" width="100%" alt="Marcas, sites e artes, por Ana Vitória, web designer em Manaus"></a>
 </p>
 
 # anavitoriaweb.com.br

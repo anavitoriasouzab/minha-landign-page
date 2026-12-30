@@ -9,7 +9,7 @@
 .capa[data-k="0"] .lin:nth-child(1) .ponto,.capa[data-k="1"] .lin:nth-child(2) .ponto,.capa[data-k="2"] .lin:nth-child(3) .ponto{transform:none}
 .capa-t{position:absolute;z-index:6;bottom:clamp(26px,5.5svh,56px);display:flex;flex-direction:column;align-items:flex-start;gap:24px;max-width:min(46vw,680px)}
 .capa-t p{max-width:34ch;font-size:clamp(1.05rem,1.45vw,1.4rem);font-weight:600;line-height:1.35;letter-spacing:-.025em;text-wrap:pretty;color:var(--tx-body)}
-.capa-t b{display:block;font-weight:800;color:var(--mist)}
+.capa-t b{display:block;text-wrap:balance;font-weight:800;color:var(--mist)}
 .bola{position:absolute;z-index:5;right:clamp(60px,9vw,180px);bottom:-3svh;width:var(--d);height:var(--d);transform-origin:50% 50%;will-change:transform}
 .bola>b{position:absolute;inset:0;border-radius:50%;background:var(--highlight)}
 .bola>span{position:absolute;inset:auto 0 0;height:136%;overflow:hidden;border-radius:0 0 calc(var(--d)/2) calc(var(--d)/2)}

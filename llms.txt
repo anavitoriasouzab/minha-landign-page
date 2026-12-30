@@ -1,6 +1,6 @@
 # Ana Vitória · Marcas, sites e artes
 
-> Ana Vitória é designer em Manaus (AM). Cria marcas, sites, landing pages e artes para redes sociais, do começo ao fim. Atende negócios de qualquer lugar do Brasil, tudo online, e quem responde é sempre ela.
+> Ana Vitória é web designer em Manaus (AM). Cria marcas, sites, landing pages e artes para redes sociais, do começo ao fim. Atende negócios de qualquer lugar do Brasil, tudo online, e quem responde é sempre ela.
 
 Site: https://anavitoriaweb.com.br/
 
@@ -40,10 +40,12 @@ Cada seção é testada no celular antes do computador. Depois da entrega, ela a
 ## Dúvidas frequentes
 
 - Como a gente começa? Com uma conversa sobre o negócio. Depois a pessoa manda as fotos que já tem e o contato que os clientes vão usar. O resto ela monta e mostra para revisar.
-- Quanto custa? Depende do que a pessoa precisa: a marca, o site, as artes ou tudo junto. O valor é passado depois de uma conversa rápida.
+- Quanto custa? Depende do que a pessoa precisa: só o logo, a identidade visual completa, um site, artes para redes sociais ou tudo junto. O valor é passado depois de uma conversa rápida.
 - Em quanto tempo fica pronto? Depende do tamanho do projeto e do material que já existe. Uma página simples pode ficar pronta em poucos dias. A data é combinada na primeira conversa.
+- Logo e identidade visual são a mesma coisa? Não. O logo é o símbolo do negócio. A identidade visual é o conjunto: logo, cores, letras e o jeito de usar tudo isso no dia a dia.
 - Precisa ter domínio e hospedagem? Não. Em site de uma página (landing page), ela cuida dos dois. Em sites maiores, isso é combinado na conversa.
 - Como funciona o pagamento? Por Pix, boleto ou cartão. No Pix, metade para começar e metade na entrega. No cartão, dá para parcelar.
+- Atende fora de Manaus? Sim. Ela mora em Manaus e atende negócios de qualquer lugar do Brasil, tudo online.
 - E se precisar mudar algo depois? Ela acompanha a página por 7 dias depois da entrega. Depois disso, há acompanhamento mensal ou ajustes avulsos, com valor combinado.
 
 ## Contato
