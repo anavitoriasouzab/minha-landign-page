@@ -145,6 +145,11 @@ ul{list-style:none}
   .recado .btn{--b:62px;grid-column:1;justify-self:stretch;justify-content:center;padding:0 16px;font-size:min(18px,calc((100vw - 2*var(--g) - 86px)/10.24/var(--letra,1)))}
   .fim .nota{text-align:center;text-wrap:balance}
 }
+/* Capa em duas camadas: o fundo preenche tudo, a marca em vetor fica sempre inteira no meio */
+.vet{position:absolute;inset:0;overflow:hidden}
+.vet img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vet img+img{inset:20% 14%;width:72%;height:60%;object-fit:contain}
+.vet.placa img+img{inset:20% 9%;width:82%}
 @media (prefers-reduced-motion:reduce){
   @view-transition{navigation:none}
   *{transition:none!important}

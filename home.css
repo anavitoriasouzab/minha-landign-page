@@ -60,7 +60,7 @@
 /* CETAP: antes vira depois. O cartão já aparece com a marca antiga no meio, nunca vazio */
 .inteiro .cena{container-type:size}
 .antes{--rx:clamp(18px,2.4vw,38px);--ry:var(--rx);position:absolute;right:var(--rx);bottom:var(--ry);width:min(30%,260px);padding:18px;border-radius:18px;background:var(--mist);color:var(--color-ink);font-size:14px;font-weight:700;line-height:1}
-@media (min-width:761px) and (max-aspect-ratio:1/1){.antes{width:min(22%,200px);padding:14px}}
+@media (min-width:761px) and (max-aspect-ratio:1/1),(min-width:761px) and (max-width:1199px){.antes{width:min(22%,200px);padding:14px}}
 .antes img{margin:4px auto 12px;width:100%;mix-blend-mode:multiply}
 .mov .cart:not(.on) .antes{transform:translate(calc(50% + var(--rx) - 50cqw),calc(50% + var(--ry) - 50cqh)) scale(1.7)}
 .mov .on .antes{animation:guarda 560ms cubic-bezier(.6,0,.15,1) 80ms backwards}
